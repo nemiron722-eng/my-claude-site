@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konstantin Design: варианты сайта</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--fg:#1d1d1f;--muted:#636366;--accent:#c23a0c;--line:rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:56px 16px 72px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
+p.lead{color:var(--muted);max-width:40em;margin:0 0 36px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s cubic-bezier(.32,.72,0,1)}
+a.card:hover{transform:translateY(-3px)}
+a.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#e8e8ed}
+.t{padding:16px 20px 20px}
+.t b{display:block;font-size:19px;margin-bottom:4px}
+.t span{color:var(--muted);font-size:15px}
+.t i{display:inline-block;margin-top:10px;color:var(--accent);font-style:normal;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <h1>Варианты сайта Konstantin Design</h1>
+  <p class="lead">Четыре версии одного портфолио. Нажмите на карточку, чтобы открыть сайт. Главный адрес (корень) показывает вариант «Apple».</p>
+  <div class="grid">
+    <a class="card" href="apple/"><img src="thumbs/apple.jpg" alt="Вариант Apple" loading="lazy"><div class="t"><b>Apple</b><span>Крупный заголовок, тёплый фон, оранжевый акцент. Показывается на главном адресе.</span><i>Открыть →</i></div></a>
+    <a class="card" href="taste/"><img src="thumbs/taste.jpg" alt="Вариант Taste" loading="lazy"><div class="t"><b>Taste</b><span>Заголовок с профессией, плоские цвета, без анимации.</span><i>Открыть →</i></div></a>
+    <a class="card" href="light/"><img src="thumbs/light.jpg" alt="Светлый вариант" loading="lazy"><div class="t"><b>Light</b><span>Светлый и яркий, оранжевый акцент.</span><i>Открыть →</i></div></a>
+    <a class="card" href="blue/"><img src="thumbs/blue.jpg" alt="Синий вариант" loading="lazy"><div class="t"><b>Blue</b><span>Первая версия с синим акцентом.</span><i>Открыть →</i></div></a>
+  </div>
+</main>
+</body>
+</html>
