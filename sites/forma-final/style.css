@@ -213,3 +213,16 @@ body{padding-bottom:72px}}
 #kit img{height:auto;max-height:460px;object-fit:cover;aspect-ratio:3/2}
 .hfig img{aspect-ratio:16/9;object-fit:cover}
 @media(max-width:620px){.hero{background:#fff!important}.hfig img{aspect-ratio:4/3}}
+
+/* иконки-иллюстрации в карточках */
+.ico{display:grid;place-items:center;height:176px;margin:0 0 24px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.ico svg{position:static;right:auto;top:auto;width:auto;max-width:78%;height:78%;stroke-width:2.2}
+#services article{display:flex;flex-direction:column}
+#services article small{max-width:none;min-height:0;margin-bottom:6px}
+.case li .ico{height:128px;margin-bottom:18px;background:#fff}
+.case li .ico svg{height:80%}
+.case li{display:flex;flex-direction:column}
+@media(max-width:620px){.ico{height:150px}.case li .ico{height:112px}#services article{padding:22px}}
+@media(prefers-reduced-motion:no-preference){#services article .ico svg,.case .ico svg{transition:transform .5s cubic-bezier(.28,.11,.32,1)}#services article:hover .ico svg,.case li:hover .ico svg{transform:translateY(-4px) scale(1.03)}}
+
+.ico{height:204px}.ico svg{height:90%;max-width:88%}.case li .ico{height:140px}@media(max-width:620px){.ico{height:170px}.case li .ico{height:124px}}
