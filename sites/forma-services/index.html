@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>ФОРМА — дизайн для выставок и мероприятий</title>
+<style>*{box-sizing:border-box}
+:root{--g:#0c2922;--l:#e2f59d;--s:#f5f7f4;--m:#51615c;--line:#dbe3de;scroll-behavior:smooth}
+body{margin:0;color:var(--g);font:16px/1.38 Inter,Arial,sans-serif}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+button{border:none;background:none;padding:0}
+.wrap{width:min(89%,1280px);margin:auto}
+section{padding:74px 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,strong{font-weight:500;line-height:1.06;letter-spacing:-.05em}
+h1,h2{white-space:pre-line}
+h1{font-size:clamp(50px,5.48vw,79px);margin:24px 0 30px}
+h2{font-size:clamp(40px,3.62vw,56px);margin-top:20px}
+h3{font-size:clamp(25px,2.1vw,31px)}
+small{display:block;color:var(--m);font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+p{color:var(--m)}
+.hero{padding:0;background:linear-gradient(#071f19e8,transparent 25%,transparent 77%,#071f19dd),linear-gradient(90deg,#08251e94 0%,#08251e86 38%,transparent 65%),url(f0fcb62d0c.webp) center/cover;color:white}
+header,footer,.head,nav,.buttons,.btn,.brands,.track{display:flex;align-items:center}
+header,footer,.head{justify-content:space-between}
+header{height:122px;position:relative}
+.logo{font-size:23px;font-weight:650;letter-spacing:.09em}
+.logo b{color:var(--l);margin-right:15px}
+nav{gap:64px}nav a:hover{color:var(--l)}
+.intro{padding:86px 0 124px}
+.hero small,.project small,.benefits small,#contact .split>div small{color:var(--l)}
+.intro p,#contact .split>div p{color:#eff4ed;font-size:21px;max-width:510px;line-height:1.4}
+.buttons{gap:16px;margin-top:46px}
+.btn{display:inline-flex;justify-content:space-between;gap:14px;min-width:230px;padding:7px 7px 7px 20px;font-weight:500;border-radius:40px;background:var(--l);color:var(--g);letter-spacing:-.02em;transition:.24s}
+.white,i{background:white}
+i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font:21px Arial;color:var(--g)}
+.btn i{background:var(--g);color:white}
+.btn:hover{transform:translateY(-3px);background:#d3f780}
+#menu{display:none}
+.logos{overflow:hidden;padding:32px 0 47px;text-align:center;border-bottom:1px solid var(--line)}
+.track{width:200%;margin-top:28px;animation:scroll 22s linear infinite}
+.track:hover{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.brands{width:50%;justify-content:space-around;font-size:clamp(18px,1.8vw,30px);color:#223c34}
+.brands b{letter-spacing:-.05em}
+.brands b:nth-child(1),.brands b:nth-child(4){font-weight:900;transform:skew(-11deg)}
+.brands b:nth-child(2){border:2px solid;border-radius:50px;padding:4px 18px;font-weight:500;letter-spacing:.08em}
+.brands b:nth-child(3){border-bottom:3px solid}
+.brands b:nth-child(5){letter-spacing:.14em;font-weight:500}
+.brands b:nth-child(5):before,.brands b:nth-child(5):after{content:" + "}
+.brands b:last-child{background:#223c34;color:white;padding:5px 15px}
+.head{margin-bottom:44px;gap:24px}
+.head p{max-width:38%}
+.grid,.steps,.split,.fields{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid article,.benefits,form{padding:29px 24px;border-radius:20px;background:var(--s)}
+#services article{position:relative}
+#services small{max-width:80%;min-height:50px}
+svg{position:absolute;right:24px;top:21px;width:40px;fill:none;stroke:currentColor;stroke-width:1.4}
+article p{margin-top:15px}
+#works{padding-top:40px}
+.project,.benefits,#cost article:last-child,form .btn{background:var(--g);color:white}
+.project{position:relative;text-align:left;border-radius:18px;overflow:hidden;padding-bottom:24px;display:flex;flex-direction:column}
+.photo{background:url(759a46f6a2.webp) var(--x) var(--y)/205% 308%;width:100%;aspect-ratio:416/282;transition:.45s}
+.project .photo:after{content:"";display:block;width:100%;height:100%;background:linear-gradient(transparent 70%,var(--g))}
+.project:hover .photo{background-size:211% 317%}
+.project i,dialog button{position:absolute;right:18px;top:18px}
+.project :is(small,strong,span:last-child){margin-inline:23px}
+.project strong{font-size:clamp(21px,1.73vw,25px);margin-block:10px 15px}
+.sub{grid-column:1/-1;font-size:35px;margin:26px 0 10px}
+.soft{background:var(--s)}
+.steps{grid-template-columns:repeat(4,1fr);gap:28px}
+em{display:inline-block;font:500 15px Inter;background:#e4edcb;border-radius:13px;padding:14px 12px}
+.steps h3{margin:18px 0 14px;font-size:26px}
+.split{grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.split>div>p{margin-top:35px;font-size:18px;line-height:1.5}
+.benefits{padding:40px}
+.benefits small{margin-bottom:30px}
+.benefits div{padding:22px 0;border-top:1px solid #38554b;display:flex;gap:32px;font-size:22px;letter-spacing:-.03em}
+.benefits b{color:var(--l);font-size:16px;font-weight:400}
+#cost article,form{background:white}
+#cost h3{font-size:28px;margin:15px 0 22px}
+#cost strong{display:block;font-size:clamp(30px,3.1vw,45px)}
+hr{border:none;border-top:1px solid var(--line);margin:22px 0 16px}
+#cost p{margin-top:7px}
+#cost article:last-child :is(strong,small){color:var(--l)}
+#cost article:last-child p{color:#dbe9e0}
+.faq{grid-template-columns:32% 1fr;align-items:start}
+.faq article{display:flex;gap:30px;border-top:1px solid var(--line);padding:22px 0}
+.faq h3{font-size:22px;line-height:1.25;letter-spacing:-.03em}
+.faq b{font-weight:400;color:var(--m);white-space:nowrap}
+#contact{background:linear-gradient(#0c2922cf,#0c2922cf),url(f0fcb62d0c.webp) center/cover;color:white}
+#contact h2{font-size:clamp(40px,4.45vw,64px);margin-top:52px}
+#contact .btn{margin-top:36px}
+#contact #email{font-size:18px}
+form{color:var(--g);padding:30px}
+form p,output{font-size:13px;margin-top:8px;display:block}
+.fields{grid-template-columns:1fr 1fr}
+label{display:block;font-size:14px;margin-top:17px}
+input,textarea,select{display:block;width:100%;padding:13px;margin-top:6px;border:1px solid var(--line);background:var(--s);border-radius:10px;font:inherit;color:inherit}
+#contact form .btn{min-width:0;padding:14px 25px;margin-top:19px}
+footer{padding:34px 0;gap:20px;flex-wrap:wrap}
+footer .logo b{color:inherit}footer span{color:var(--m)}
+dialog{padding:0;border:none;border-radius:20px;width:min(92vw,700px);color:var(--g)}
+dialog button{background:white;width:40px;height:40px;border-radius:50%;font-size:25px}
+dialog h3{margin:22px}dialog p{margin:0 22px 24px}
+dialog::backdrop{background:#021e19c9}
+@media(max-width:1050px){
+nav{gap:24px}.intro p{max-width:47%;font-size:18px}.btn{min-width:0;font-size:14px}
+.grid article{padding:22px 16px}svg{width:28px;right:10px}.grid small{font-size:10px}
+.steps{grid-template-columns:1fr 1fr}.split{gap:4%}.fields{grid-template-columns:1fr;gap:0}
+.track{width:240%}.hero{background-position:55% center}.intro{padding-block:58px 98px}
+}
+@media(max-width:850px){
+.grid{grid-template-columns:repeat(2,1fr)}.grid article:last-child{grid-column:1/-1}
+nav{display:none}#menu{display:block;font-size:24px;padding:8px}header{height:80px;gap:12px}
+header .btn{margin-left:auto}nav.open{display:grid;position:absolute;top:100%;background:var(--g);padding:22px;width:100%;z-index:5;border-radius:16px}
+.split,.faq{grid-template-columns:100%;gap:38px}.faq h2{white-space:normal}.intro p{max-width:420px}
+.hero{background:linear-gradient(90deg,#071f19ed,transparent),url(f0fcb62d0c.webp) center/cover}
+}
+@media(max-width:620px){
+.wrap{width:90%}section{padding:52px 0}.grid{grid-template-columns:1fr}
+.hero{background:linear-gradient(#0c241c 0%,#0c241c 56%,transparent 73%),url(f0fcb62d0c.webp) right bottom/145% auto no-repeat,#0c241c}
+.intro{padding:45px 0 62vw}.intro p,#contact .split>div p{font-size:17px}
+h1{font-size:10.4vw;margin:19px 0 22px}h2{font-size:36px}.logo{font-size:17px}.logo b{margin-right:2px}
+header{height:66px;gap:6px}header .btn{padding:9px 12px;font-size:12px}header i{display:none}
+.buttons{gap:8px;margin-top:28px}.buttons .btn{font-size:3.38vw;gap:4px;padding:6px 6px 6px 12px;flex:1}
+.buttons i{width:28px;height:28px;font-size:17px}.track{width:450%}
+.logos{padding:24px 0}.head{display:block;margin-bottom:26px}.head p{max-width:none;margin-top:18px}
+#services small{min-height:40px}.project strong{font-size:24px}.steps{grid-template-columns:1fr}
+.benefits,form{padding:22px}.benefits div{font-size:19px;gap:18px}.faq article{gap:12px}.faq h3{font-size:20px}
+footer span{order:3}#contact h2{margin-top:24px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}.track{animation:none;width:100%}.brands{width:100%;flex-wrap:wrap;gap:22px}.brands+div{display:none}}
+@font-face{font-family:Flex;src:url(3d5ccf4891.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:Sans;src:url(676111eab9.ttf);font-weight:100 900;font-display:swap}
+:root{--g:#121317;--s:#f8f9fc;--m:#45474d;--line:#2122261f;--l:#fff;--pad:72px}
+body,em{font-family:Flex,Sans,Arial,sans-serif}
+.wrap{width:min(calc(100% - 2 * var(--pad)),1600px)}
+.hero{background:white;color:var(--g);position:relative;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header{height:80px;z-index:3;justify-content:start;gap:52px}
+header .btn{margin-left:auto;font-size:15px;padding:12px 21px}
+.logo{display:flex;align-items:center;font-size:26px;font-weight:520;letter-spacing:-.04em}
+.logo b{background:linear-gradient(125deg,#3279f9 29%,#6855fa 52%,#f3614f 79%);width:29px;height:28px;clip-path:polygon(0 100%,29% 0,100% 0,92% 27%,50% 27%,46% 41%,86% 41%,78% 68%,38% 68%,29% 100%);margin-right:7px}
+nav{gap:32px;color:var(--m)}nav a:hover{color:#3279f9}
+.intro{text-align:center;position:relative;padding:clamp(72px,10vh,132px) 0 106px}
+.pill{display:inline-block;background:var(--s);border-radius:100px;padding:9px 17px;font-size:14px}
+h1,h2,h3,strong,.sub{font-weight:450;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:72px;line-height:1.04;margin:30px auto 24px;font-variation-settings:"opsz" 100}
+h2{font-size:clamp(34px,3.8vw,54px)}
+.intro p{max-width:640px;margin:auto;font-size:20px;line-height:1.35;color:var(--m);text-wrap:balance}
+.stats{display:flex;justify-content:center;margin:38px auto 32px}
+.stats a{width:205px;color:var(--m);font-size:15px;line-height:1.24}
+.stats a+a{border-left:1px solid var(--line)}
+.stats strong{display:block;color:var(--g);font-size:32px;margin-bottom:8px}
+.buttons{justify-content:center;margin:0;gap:12px}
+.btn,.buttons .btn{min-width:0;background:var(--g);color:white;padding:15px 25px;gap:10px;font-weight:450;letter-spacing:0;border-radius:100px}
+.btn i,.buttons i{width:auto;height:auto;color:inherit;background:none;font-size:18px}
+.buttons .white,.pill:hover{background:#eff2f7;color:var(--g)}
+.btn:hover{background:#2f3034;transform:translateY(-2px)}
+.buttons .white:hover{background:#e6eaf0}
+:focus-visible{outline:2px solid #3279f9;outline-offset:4px}
+.logos{border-top:1px solid var(--line);border-bottom:0}
+.brands{color:var(--m)}.brands b:last-child{background:var(--m)}
+small{font-weight:450;letter-spacing:.04em}
+.grid{gap:24px}
+#kit{padding-top:16px}#kit img{width:100%;border-radius:36px}#kit .btn{margin-top:24px}
+.project{background:white;color:var(--g);overflow:visible}
+.photo{border-radius:24px}.project .photo:after{display:none}
+.project :is(small,strong,span:last-child){margin-inline:0}
+.project small{color:var(--m);margin-top:24px}
+.project span:last-child{color:var(--m)}
+em{background:#fff;border-radius:100px}
+.benefits div{border-color:#ffffff30}
+#contact{background:#121317;color:#fff}
+#contact a.btn{color:var(--g);background:white}
+#contact .split>div p,#cost article:last-child p{color:#e6eaf0}
+#terms{padding-top:0}#terms .steps{margin-top:40px}
+#terms .steps div{border-top:1px solid var(--line)}
+.quotes article{font-size:20px;display:flex;flex-direction:column;justify-content:space-between}
+.quotes small{margin-top:32px}
+.faq{padding-top:20px}
+dialog::backdrop{background:#121317bd}
+@media(min-width:1601px){h1{font-size:107px}}
+@media(max-width:1024px){:root{--pad:clamp(20px,4vw,40px)}h1{font-size:56px}header{gap:20px}nav{gap:20px}}
+@media(max-width:850px){nav.open{color:white}#kit img{max-height:420px;object-fit:cover}.intro p{max-width:540px}}
+@media(max-width:767px){:root{--pad:16px}h1{font-size:40px}.intro p{font-size:17px}.stats strong{font-size:24px}.stats a{font-size:13px}.grid{gap:16px}}
+@media(max-width:620px){header{height:66px;gap:5px}.logo{font-size:20px}.logo b{width:21px;height:21px}header .btn{font-size:12px;padding:11px 14px}header .btn i{display:none}.intro{padding:96px 0 92px}.pill{font-size:12px;padding:8px 10px}h1{font-size:min(10.6vw,46px);margin:24px auto 18px}.stats{margin:28px -8px}.stats a{font-size:clamp(10px,2.9vw,13px)}.stats strong{font-size:clamp(16px,5.1vw,24px)}.buttons .btn{padding:14px 0;justify-content:center;font-size:clamp(12px,3.5vw,16px);gap:5px}.buttons{gap:6px}#kit img{border-radius:24px}.quotes article{font-size:18px}}
+.stage{display:grid;grid-template-columns:47% 51%;gap:2%;align-items:center;padding:clamp(54px,6.6vw,112px) 0}
+.intro{text-align:left;padding:0;min-width:0}
+.expo{width:100%;height:auto;display:block;animation:arrive .65s cubic-bezier(.2,.8,.2,1)}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.expo{animation:none}}
+h1{font-size:min(5.15vw,90px);text-wrap:initial;margin-inline:0}
+.intro p{margin:0;max-width:535px;text-wrap:pretty;font-size:clamp(16px,1.42vw,21px)}
+.stats,.buttons{justify-content:flex-start;margin-inline:0}
+.stats a{width:auto;padding-right:min(1.55vw,26px);font-size:clamp(12px,1.05vw,16px)}
+.stats a+a{padding-left:min(1.55vw,26px)}
+.stats a:last-child{padding-right:0}
+.stats strong{font-size:clamp(20px,2.1vw,36px);white-space:nowrap}
+@media(max-width:1120px){.buttons .btn{font-size:14px;padding:14px 16px}.stats{margin-block:26px}.stage{grid-template-columns:50% 48%}}
+@media(max-width:900px){.stage{grid-template-columns:100%;gap:32px;padding:36px 0}.expo{max-width:580px;margin:auto}h1{font-size:min(10.65vw,64px);margin-block:22px 18px}.stats a{font-size:clamp(10px,2.9vw,15px);padding-right:4vw}.stats a+a{padding-left:4vw}.stats strong{font-size:clamp(16px,5vw,30px)}}
+@media(max-width:620px){.buttons .btn{padding:14px 0;font-size:clamp(12px,3.5vw,16px)}.stats{justify-content:space-between}.stats a{padding-right:0}.stats a+a{padding-left:3vw}}
+body{font-size:17.5px;line-height:25.38px;letter-spacing:.18px}
+.intro{container-type:inline-size}
+h1{--size:72px;--leading:1.00056;--track:-.02em;font-size:min(var(--size),13cqw);line-height:var(--leading);letter-spacing:var(--track);font-variation-settings:"opsz" 144;font-weight:450;text-wrap:balance}
+h2,#contact h2,.faq h2{font-size:54px;line-height:56.16px;letter-spacing:-.95px;font-variation-settings:"opsz" 54}
+h3,.steps h3,#cost h3,.stats strong,.sub{font-size:32px;line-height:33.92px;letter-spacing:-.15px;font-variation-settings:"opsz" 32}
+.intro p,.split>div>p,#contact .split>div p{font-size:20px;line-height:26px;letter-spacing:-.05px;font-variation-settings:"opsz" 20}
+.btn,.buttons .btn{font-size:17.5px;line-height:25.38px;letter-spacing:.18px;font-variation-settings:"opsz" 17.5}
+header .btn,.pill,.stats a,nav,small{font-size:14.5px;line-height:21.02px;letter-spacing:.16px;font-variation-settings:"opsz" 15}
+header .btn{letter-spacing:.11px}
+.stats strong{font-size:min(32px,5.26cqw);line-height:1.06}
+.stats a{font-size:min(14.5px,2.52cqw);line-height:1.45}
+.btn i,.project i{font-size:0}
+.btn i:before,.project i:before{content:"";width:13px;height:13px;background:currentColor;clip-path:polygon(0 45%,79% 45%,43% 9%,51% 1%,100% 50%,51% 99%,43% 91%,79% 55%,0 55%)}
+.buttons .white i:before{transform:rotate(90deg)}
+.project i:before{transform:rotate(-45deg)}
+@media(min-width:1601px){h1{--size:107px;--leading:1}}
+@media(max-width:1120px){.buttons .btn{padding-inline:13px;font-size:15px;line-height:22px;letter-spacing:.16px}}
+@media(max-width:1024px){
+body,.btn,.pill,header .btn,nav,small{font-size:15px;line-height:22px;letter-spacing:.16px}
+h1{--size:56px;--leading:1.00071}
+h2,#contact h2,.faq h2{font-size:34px;line-height:36.04px;letter-spacing:-.68px}
+h3,.steps h3,#cost h3,.sub{font-size:28px;line-height:29.6px;letter-spacing:-.28px}
+.stats strong{font-size:min(28px,5.26cqw);letter-spacing:-.28px}
+.intro p,.split>div>p,#contact .split>div p{line-height:22.8px;letter-spacing:-.08px}}
+@media(max-width:767px){h1{--size:40px;--leading:1.101}}
+@media(max-width:620px){.buttons .btn{font-size:min(15px,3.55vw);padding-inline:0}header .btn,.pill{font-size:12px}.intro p{font-size:17.5px;line-height:25.38px;letter-spacing:.18px}.stats a{font-size:3vw}.stats strong{font-size:5vw}}
+@media(max-width:425px){h1{--size:44px;--leading:1.04636;--track:-.6px}}
+@media(max-width:360px){h1{--size:36px;--leading:1.11111;--track:-.5px}}
+
+#services h2{max-width:790px;text-align:center;margin:0 auto 54px}
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+#services .catalog article{display:grid;grid-template-columns:54% 46%;align-items:center;padding:clamp(22px,2.4vw,40px);background:#f8f9fc;border-radius:28px;overflow:hidden}
+.catalog article>div:first-child{position:relative;z-index:1}
+.catalog p{font-size:clamp(15px,1.18vw,18px);line-height:1.42;letter-spacing:0;text-wrap:pretty}
+.catalog h3{font-size:clamp(24px,2.15vw,34px);line-height:1.08;overflow-wrap:anywhere}
+.aura{position:relative;isolation:isolate;mix-blend-mode:multiply}
+.aura:before{content:"";position:absolute;inset:14% 12%;background:conic-gradient(#84baff,#b5a1ff,#ffb5ab,#ffd780,#b0eace,#84baff);filter:blur(26px);opacity:.37;transition:.4s}
+.aura div{position:relative;aspect-ratio:1/1.14;background:url(aec4aec06f.webp) var(--x) var(--y)/300% auto;mix-blend-mode:multiply;transition:transform .4s}
+.catalog article:nth-child(2) .aura div{background-size:284% auto;background-position:48.6% 9%}
+.catalog article:first-child .aura div{background-size:290% auto;background-position:0 10%;clip-path:inset(0 10% 0 0)}
+.catalog article:hover .aura:before{opacity:.6}
+.catalog article:hover .aura div{transform:translateY(-4px)}
+.queries{display:grid;grid-template-columns:32% 62%;justify-content:space-between;align-items:start;padding-top:48px;padding-bottom:110px}
+.queries h2{margin:0;font-size:clamp(36px,3.55vw,52px);line-height:1.06}
+.queries>div>p{margin:24px 0 8px}
+.queries a{border-bottom:1px solid;padding-bottom:2px}
+.queries details{border-bottom:1px solid #dfe2e8}
+.queries summary{display:flex;align-items:center;justify-content:space-between;gap:20px;list-style:none;padding:22px 0;cursor:pointer;font-size:clamp(18px,1.48vw,23px);line-height:1.28;letter-spacing:-.02em;font-weight:450}
+summary::-webkit-details-marker{display:none}
+.queries summary:after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/100% 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 100% no-repeat;transition:transform .25s}
+.queries [open] summary:after{transform:rotate(45deg)}
+.queries summary:hover,.queries a:hover{color:#235ec9}
+.queries details p{padding:0 40px 24px 0;line-height:1.5;max-width:720px}
+@media(max-width:1050px){.catalog{grid-template-columns:1fr}.aura{width:min(100%,255px);justify-self:center}.catalog h3{font-size:30px}.catalog p{font-size:17px}}
+@media(max-width:800px){.queries{grid-template-columns:1fr;gap:28px;padding-block:22px 68px}.queries h2{font-size:34px}.queries>div>p{margin-top:16px}}
+@media(max-width:560px){#services h2{text-align:left;margin-bottom:26px;font-size:31px}.catalog{gap:14px}#services .catalog article{padding:20px 15px;grid-template-columns:61% 39%;border-radius:20px}.catalog h3{font-size:clamp(18px,5vw,24px)}.catalog p{font-size:14px;margin-top:10px}.queries details p{padding-right:10px}}
+</style></head>
+<body id="top"><main>
+<section class="hero"><div class="wrap">
+<header><a class="logo" href="#top"><b aria-hidden="true"></b>Форма</a><nav id="nav"><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#process">Процесс</a><a href="#cost">Цены</a></nav><a href="#contact" class="btn white">Обсудить проект<i>→</i></a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню">☰</button></header>
+<div class="stage"><div class="intro"><a class="pill" href="#kit">Комплексное оформление мероприятий　→</a><h1>Дизайн, который
+видно издалека</h1><p>Разрабатываю ролл-апы, пресс-воллы и выставочные стенды. От идеи и визуализации до макетов для производства.</p><div class="stats"><a href="#cost"><strong>от 5 000 ₽</strong>Дизайн ролл-апа</a><a href="#cost"><strong>от 2 часов</strong>Срок разработки</a><a href="#terms"><strong>Гарантия</strong>До приёмки макета<br>производством</a></div><div class="buttons"><a href="#contact" class="btn ">Обсудить проект<i>→</i></a><a href="#works" class="btn white">Смотреть работы<i>↓</i></a></div></div><img class="expo" src="3334d504db.webp" fetchpriority="high" width="1402" height="1122" alt="Мобильный выставочный стенд со стойкой, ролл-ап и пресс-волл"></div></div></section>
+<div class="logos"><small>Демопроекты · условные бренды</small><div class="track"><div class="brands"><b>ВЕКТОР</b><b>КОНТУР</b><b>СДВИГ</b><b>РИТМ</b><b>СРЕДА</b><b>МОДУЛЬ</b></div><div class="brands" aria-hidden="true"><b>ВЕКТОР</b><b>КОНТУР</b><b>СДВИГ</b><b>РИТМ</b><b>СРЕДА</b><b>МОДУЛЬ</b></div></div></div>
+<section id="services" class="wrap"><h2>Одна идея. Все материалы для мероприятия</h2><div class="catalog"><article><div><h3>Ролл-апы</h3><p>Выделю главное сообщение, чтобы его успели прочитать на ходу. Подготовлю макет под размер кассеты.</p></div><div class="aura" aria-hidden="true"><div style="--x:0%;--y:10.6%"></div></div></article><article><div><h3>Пресс-воллы</h3><p>Размещу логотипы с учётом роста гостей и границ кадра для одиночных и групповых фото.</p></div><div class="aura" aria-hidden="true"><div style="--x:48.5%;--y:10.6%"></div></div></article><article><div><h3>Мобильные стенды</h3><p>Совмещу рисунок на секциях разборного стенда и оформлю промостойку в том же стиле.</p></div><div class="aura" aria-hidden="true"><div style="--x:100%;--y:10.6%"></div></div></article><article><div><h3>Выставочные стенды</h3><p>Распределю графику по стенам и фризу, чтобы бренд было видно из прохода, а продукты — вблизи.</p></div><div class="aura" aria-hidden="true"><div style="--x:0%;--y:92.4%"></div></div></article><article><div><h3>Полиграфия</h3><p>Подготовлю для гостей буклеты, каталоги и визитки, для команды — бейджи и программу мероприятия.</p></div><div class="aura" aria-hidden="true"><div style="--x:50%;--y:92.4%"></div></div></article><article><div><h3>Комплексное оформление</h3><p>Соберу в одном стиле всё, что увидит гость, от стойки регистрации до слайдов спикера.</p></div><div class="aura" aria-hidden="true"><div style="--x:100%;--y:92.4%"></div></div></article></div></section><section class="wrap split" id="kit"><img src="f0fcb62d0c.webp" alt="Визуализация экспозиции со стойкой и графикой стенда"><div><h2>Всё для мероприятия в одном стиле</h2><p>Оформлю стенд, зону регистрации и материалы для гостей. Перенесу графику с пресс-волла на бейджи, буклеты, сертификаты и слайды выступления.</p><a class="btn" href="#contact">Обсудить комплект ↗</a></div></section><section id="works" class="wrap"><div class="head"><div><small>03 / ПОРТФОЛИО</small><h2>Избранные работы</h2></div><p>Демонстрационные проекты для выставок, форумов и конференций.</p></div><div class="grid"><button class="project" aria-haspopup="dialog"><span class="photo" style="--x:0%;--y:0%"></span><i>↗</i><small>01 / РОЛЛ-АП</small><strong>Вектор / Конференция</strong><span>Контрастная типографика для входной зоны.</span></button>
+<button class="project" aria-haspopup="dialog"><span class="photo" style="--x:100%;--y:0%"></span><i>↗</i><small>02 / ПРЕСС-ВОЛЛ</small><strong>Контур / Фотозона</strong><span>Фирменный паттерн и читаемый логотип в кадре.</span></button>
+<button class="project" aria-haspopup="dialog"><span class="photo" style="--x:0%;--y:50%"></span><i>↗</i><small>03 / ВЫСТАВОЧНЫЙ СТЕНД</small><strong>Сдвиг / Экспозиция</strong><span>Графика для стен, стойки и зонирования.</span></button>
+<h3 class="sub">Галерея работ</h3><button class="project" aria-haspopup="dialog"><span class="photo" style="--x:100%;--y:50%"></span><i>↗</i><small>04 / РОЛЛ-АП</small><strong>Ритм / Городской фестиваль</strong><span>Два носителя для входа и регистрации.</span></button>
+<button class="project" aria-haspopup="dialog"><span class="photo" style="--x:0%;--y:100%"></span><i>↗</i><small>05 / ПРЕСС-ВОЛЛ</small><strong>Среда / Бизнес-форум</strong><span>Повторяющийся паттерн для групповых фото.</span></button>
+<button class="project" aria-haspopup="dialog"><span class="photo" style="--x:100%;--y:100%"></span><i>↗</i><small>06 / ВЫСТАВОЧНЫЙ СТЕНД</small><strong>Модуль / Дизайн-выставка</strong><span>Оформление открытого стенда и стойки.</span></button>
+</div></section>
+<section class="soft" id="process"><div class="wrap"><div class="head"><div><small>04 / ПРОЦЕСС</small><h2>От брифа до печати</h2></div></div><div class="steps"><div><em>01 /</em><h3>Бриф</h3><p>Уточняю задачу, площадку, сроки и требования производителя.</p></div><div><em>02 /</em><h3>Концепция</h3><p>Предлагаю визуальное направление и показываю его на носителе.</p></div><div><em>03 /</em><h3>Доработка</h3><p>Собираю правки и адаптирую дизайн под нужные размеры.</p></div><div><em>04 /</em><h3>Передача</h3><p>Готовлю печатные файлы по требованиям подрядчика.</p></div></div></div></section>
+<section class="wrap split"><div><small>05 / О ДИЗАЙНЕРЕ</small><h2>Дизайн с учётом
+производства</h2><p>Я фриланс-дизайнер. Работаю напрямую с командами брендов, организаторами мероприятий и агентствами. Учитываю расстояние просмотра, освещение и ограничения конструкции.</p></div><div class="benefits"><small>ВЫ ПОЛУЧАЕТЕ</small><div><b>01 /</b>Визуализацию на носителе</div><div><b>02 /</b>Макеты в нужных размерах</div><div><b>03 /</b>Файлы по требованиям типографии</div></div></section>
+<section id="terms" class="wrap"><h2>Условия и гарантии</h2><div class="steps"><div><h3>Стоимость</h3><p>До старта согласуем цену, объём работ и число правок. По запросу оформим договор.</p></div><div><h3>Сроки</h3><p>От даты сдачи в печать спланируем время на эскиз, правки и финальную проверку.</p></div><div><h3>Согласование</h3><p>Покажу макет в масштабе, чтобы вы оценили читаемость до печати.</p></div><div><h3>Гарантия</h3><p>Если типография вернёт файл из-за технической ошибки в моей подготовке, бесплатно исправлю его до приёмки.</p></div></div></section><section class="soft" id="cost"><div class="wrap"><div class="head"><div><small>06 / ЦЕНЫ</small><h2>Стоимость дизайна</h2></div><p>Цены приведены для примера. Точную стоимость определяю после брифа. Печать и монтаж не входят в расчёт.</p></div><div class="grid"><article><small>01 / ДИЗАЙН</small><h3>Ролл-ап</h3><strong>от 5 000 ₽</strong><hr>Дизайн одного носителя<p>От 2 часов на простой макет при наличии готового текста, логотипа и изображений.</p></article><article><small>02 / ДИЗАЙН</small><h3>Пресс-волл</h3><strong>от 12 000 ₽</strong><hr>Дизайн одной фотозоны<p>Компоновка логотипов, визуализация и файл для печати.</p></article><article><small>03 / ДИЗАЙН</small><h3>Выставочный стенд</h3><strong>от 30 000 ₽</strong><hr>Графика для стенда<p>Концепция, визуализация и макеты для согласованных поверхностей.</p></article></div></div></section><section class="wrap quotes"><div class="head"><h2>Отзывы клиентов</h2><p>Демопримеры · отзывы и имена вымышлены</p></div><div class="grid"><article>«У нас было три разных макета от отделов продаж. На выставке всё наконец выглядело как одна экспозиция».<small>Ольга · Вектор</small></article><article>«На визуализации заметили, что гости закроют логотипы. Успели поднять их до печати пресс-волла».<small>Михаил · Контур</small></article><article>«За день до форума поменялась площадка. Дизайнер подогнал баннер под новые размеры и сам связался с типографией».<small>Анна · Среда</small></article></div></section><section class="wrap queries" id="faq"><div><h2>Часто задаваемые вопросы</h2><p>Остались вопросы по вашему проекту?</p><a href="#contact">Задать вопрос ↗</a></div><div><details><summary>Сколько стоит разработка дизайна?</summary><p>Дизайн ролл-апа стоит от 5 000 ₽, пресс-волла — от 12 000 ₽, графики для выставочного стенда — от 30 000 ₽. Точную цену согласуем до начала работы. Печать и монтаж оплачиваются отдельно.</p></details><details><summary>Можно ли сделать ролл-ап за два часа?</summary><p>Да, если нужен простой макет и уже есть текст, логотип, изображения и требования типографии. Пришлите материалы и укажите время сдачи в печать. Я проверю, смогу ли взять срочную задачу.</p></details><details><summary>Что нужно для начала работы?</summary><p>Пришлите дату мероприятия, размеры конструкции и требования к печати. Добавьте логотип, текст и фотографии. Если пока есть только идея, расскажите, кто увидит стенд и что важно донести.</p></details><details><summary>Можно ли доработать существующий макет?</summary><p>Да. Пришлите исходный файл и список изменений. Если остались только PDF или картинка, сначала проверю, какие элементы можно отредактировать и что придётся собрать заново.</p></details><details><summary>Сколько правок входит в стоимость?</summary><p>В демопакете предусмотрено три раунда правок. Один раунд — это сводный список комментариев к одной версии. Число раундов и стоимость дополнительных изменений согласуем до старта.</p></details><details><summary>Что делать, если типография не принимает макет?</summary><p>Перешлите мне замечания технолога. Если причина в технической ошибке при подготовке файла с моей стороны, я бесплатно исправлю макет и буду сопровождать его до приёмки.</p></details><details><summary>Вы занимаетесь печатью и монтажом?</summary><p>Я отвечаю за дизайн и подготовку файлов. Печать и монтаж выполняет ваш подрядчик. По договорённости могу связаться с технологом и проконтролировать качество печати.</p></details><details><summary>Можно ли работать по договору?</summary><p>Да. Зафиксируем перечень макетов, сроки, стоимость, порядок согласования и передачи файлов. Большой проект можно разделить на этапы.</p></details></div></section>
+<section id="contact"><div class="wrap split"><div><small>08 / КОНТАКТ</small><h2>Есть проект?
+Давайте обсудим</h2><p>Расскажите, какой носитель нужен, где он будет стоять и к какой дате нужны макеты.</p><a href="#email" class="btn ">Написать на почту<i>→</i></a><p id="email">hello@example.com</p></div>
+<form><h3>Заявка на дизайн</h3><p>* Обязательные поля · Демо — данные не отправляются</p>
+<div class="fields"><label>Имя *<input required placeholder="Ваше имя"></label><label>Электронная почта *<input type="email" required placeholder="name@example.com"></label></div>
+<label>Тип проекта<select><option>Выберите формат</option><option>Ролл-ап</option><option>Пресс-волл</option><option>Выставочный стенд</option><option>Комплексное оформление</option></select></label>
+<label>О проекте *<textarea required rows="3" placeholder="Укажите размеры, дату мероприятия и пожелания к макету."></textarea></label>
+<button class="btn">Отправить заявку  ↗</button><output aria-live="polite"></output></form></div></section>
+</main><footer class="wrap"><a class="logo" href="#top"><b aria-hidden="true"></b>Форма</a><span>Фриланс-дизайн для выставок и мероприятий</span><a href="#top">Наверх  ↑</a></footer>
+<dialog aria-labelledby="caseTitle"><button aria-label="Закрыть">×</button><div class="photo"></div><h3 id="caseTitle"></h3><p></p></dialog><script>const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');
+function toggle(open){
+  menu.setAttribute('aria-expanded',open);
+  nav.classList.toggle('open',open);
+  menu.textContent=open?'×':'☰';
+}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+const modal=document.querySelector('dialog');
+document.querySelectorAll('.project').forEach(card=>card.onclick=()=>{
+  modal.querySelector('.photo').style.cssText=card.querySelector('.photo').style.cssText;
+  modal.querySelector('h3').textContent=card.querySelector('strong').textContent;
+  modal.querySelector('p').textContent=card.lastElementChild.textContent;
+  modal.showModal();
+});
+modal.querySelector('button').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+document.querySelector('form').onsubmit=e=>{
+  e.preventDefault();
+  e.target.querySelector('output').textContent='Форма заполнена. Это демоверсия, заявка не отправлена.';
+};
+</script></body></html>
