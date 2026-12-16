@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="description" content="Закажите дизайн ролл-апа, пресс-волла или выставочного стенда. Визуализация и макеты по требованиям вашей типографии. Работаю удалённо по России."><script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Дизайн выставочной графики","areaServed":"Россия","serviceType":"Графический дизайн и подготовка макетов"}</script><title>Дизайн ролл-апов, пресс-воллов и выставочных стендов | Форма</title>
+<meta name="robots" content="noindex"><meta name="description" content="Закажите дизайн ролл-апа, пресс-волла или выставочного стенда. Визуализация и макеты по требованиям вашей типографии. Заказы со всей России."><script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Дизайн выставочной графики","areaServed":"Россия","serviceType":"Графический дизайн и подготовка макетов"}</script><title>Дизайн ролл-апов, пресс-воллов и выставочных стендов | Форма</title>
 <style>*{box-sizing:border-box}
 :root{--g:#0c2922;--l:#e2f59d;--s:#f5f7f4;--m:#51615c;--line:#dbe3de;scroll-behavior:smooth}
 body{margin:0;color:var(--g);font:16px/1.38 Inter,Arial,sans-serif}
@@ -434,10 +434,140 @@ header nav { flex: 1; gap: clamp(16px, 2vw, 36px); }
   header { gap: 3px; }
   header .btn { padding-inline: 10px; }
 }
+</style><style>
+.benefit-grid, .timeline {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+.benefit-grid article {
+  padding: clamp(24px,2.4vw,36px);
+  background: #f7f8fa;
+  border-radius: 24px;
+  transition: box-shadow .3s;
+}
+.benefit-grid svg {
+  display: block;
+  position: static;
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: #20232b;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 28px;
+}
+.benefit-grid h3, .timeline h3 {
+  font-size: clamp(22px,1.8vw,26px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.16;
+  margin: 0;
+}
+#about .benefit-grid p, .timeline p {
+  margin: 12px 0 0;
+  color: var(--m);
+  font-size: 17px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+#terms { text-align: center; margin: 0; }
+.timeline-demo { padding-top: 54px; }
+.timeline-demo > small { display: block; text-align: center; color: var(--m); }
+.timeline {
+  list-style: none;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 0;
+  padding: 0;
+  margin: 32px 0 0;
+}
+.timeline li { position: relative; padding: 44px 24px 0 0; }
+.timeline li:last-child { padding-right: 0; }
+.timeline li:not(:last-child)::before, .timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #cdd1db;
+  transform-origin: left top;
+}
+.timeline li:not(:last-child)::after { background: #22242b; }
+.timeline small { display: block; margin-bottom: 10px; color: #435cc9; }
+.point {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  z-index: 1;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #16171c;
+}
+#motion .point, #motion li:not(:last-child)::after { background: #4567e4; }
+#motion li:last-child .point {
+  inset: 0 auto auto 0;
+  width: 24px;
+  height: 24px;
+  box-shadow: 0 0 20px #7986ff80;
+}
+#motion li:last-child .point::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 5px;
+  width: 7px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.timeline li { --delay: 0s; }
+.timeline li:nth-child(2) { --delay: .48s; }
+.timeline li:nth-child(3) { --delay: .96s; }
+.timeline li:nth-child(4) { --delay: 1.44s; }
+@media (hover:hover) {
+  .benefit-grid article:hover { box-shadow: -8px 0 28px #5786ff20, 10px 6px 26px #8454ff1c; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .playing li:not(:last-child)::after { animation: trace .48s linear var(--delay) both; }
+  .playing .point { animation: light .42s ease var(--delay) backwards; }
+  @keyframes trace { from { transform: scaleX(0); } }
+  @keyframes light {
+    0% { background: #cdd1db; box-shadow: none; }
+    55% { box-shadow: 0 0 18px 5px #7f89ff66; }
+  }
+}
+@media(max-width:1100px) {
+  .benefit-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .timeline li { padding-right: 16px; }
+}
+@media(max-width:900px) {
+  #terms, .timeline-demo > small { text-align: left; }
+  .timeline { display: block; }
+  .timeline li { padding: 0 0 36px 44px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li:not(:last-child)::before, .timeline li:not(:last-child)::after { left: 12px; width: 1px; height: 100%; }
+  .playing li:not(:last-child)::after { animation-name: trace-down; }
+  @keyframes trace-down { from { transform: scaleY(0); } }
+}
+@media(max-width:620px) {
+  .benefit-grid { grid-template-columns: 1fr; margin-top: 26px; }
+  .benefit-grid svg { margin-bottom: 20px; }
+  #about .benefit-grid p, .timeline p { font-size: 16px; }
+  .timeline-demo { padding-top: 36px; }
+}
+@media(min-width:1001px) and (max-width:1120px) {
+  header, header nav { gap: 10px; }
+  header nav { font-size: 13px; }
+}
 </style></head>
 <body id="top"><main>
 <section class="hero"><div class="wrap">
-<header><a class="logo" href="#top"><b aria-hidden="true"></b>Форма</a><nav id="nav"><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#cost">Цены</a><a href="#about">Обо мне</a>
+<header><a class="logo" href="#top"><b aria-hidden="true"></b>Форма</a><nav id="nav"><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#cost">Цены</a><a href="#about">Преимущества</a>
   <a class="header-phone" href="#contact" title="Демонстрационный номер">+7 (999) 000-00-00</a>
   <a class="messenger" href="#contact" title="Telegram · демоверсия">Telegram</a>
   <a class="messenger" href="#contact" title="MAX · демоверсия">MAX</a>
@@ -445,9 +575,9 @@ header nav { flex: 1; gap: clamp(16px, 2vw, 36px); }
 <a class="phone-icon" href="#contact" aria-label="Телефон и контакты">
   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2Z"/></svg>
 </a><a href="#contact" class="btn white">Обсудить проект<i>→</i></a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню">☰</button></header>
-<div class="stage"><div class="intro"><h1>Дизайн для выставок и мероприятий</h1><p>Разрабатываю макеты ролл-апов, пресс-воллов и выставочных стендов. Покажу дизайн на конструкции и подготовлю файлы для вашей типографии.</p><p class="scope">Только дизайн. Печатью, изготовлением конструкций и монтажом не занимаюсь.</p><div class="stats"><a href="#cost"><strong>от 5 000 ₽</strong>Дизайн ролл-апа</a><a href="#cost"><strong>от 2 часов</strong>Макет из готовых материалов</a><a href="#terms"><strong>Гарантия</strong>До приёмки макета<br>производством</a></div><div class="buttons"><a href="#contact" class="btn ">Обсудить проект<i>→</i></a><a href="#works" class="btn white">Смотреть работы<i>↓</i></a></div></div><img class="expo" src="3334d504db.webp" fetchpriority="high" width="1402" height="1122" alt="Мобильный выставочный стенд со стойкой, ролл-ап и пресс-волл"></div></div></section>
+<div class="stage"><div class="intro"><h1>Дизайн для выставок и мероприятий</h1><p>Макеты ролл-апов, пресс-воллов и выставочных стендов. До печати вы увидите дизайн на конструкции и получите файлы для своей типографии.</p><p class="scope">Услуга включает только дизайн. Печать, изготовление и монтаж — у вашего подрядчика.</p><div class="stats"><a href="#cost"><strong>от 5 000 ₽</strong>Дизайн ролл-апа</a><a href="#cost"><strong>от 2 часов</strong>Макет из готовых материалов</a><a href="#terms"><strong>Гарантия</strong>До приёмки макета<br>производством</a></div><div class="buttons"><a href="#contact" class="btn ">Обсудить проект<i>→</i></a><a href="#works" class="btn white">Смотреть работы<i>↓</i></a></div></div><img class="expo" src="3334d504db.webp" fetchpriority="high" width="1402" height="1122" alt="Мобильный выставочный стенд со стойкой, ролл-ап и пресс-волл"></div></div></section>
 <div class="logos"><small>Бренды в портфолио</small><div class="track"><div class="brands"><span role="img" aria-label="М.Видео"></span><span role="img" aria-label="Пятёрочка"></span><span role="img" aria-label="ORICO"></span><span role="img" aria-label="Nescafé"></span><span role="img" aria-label="Danone"></span><span role="img" aria-label="МТС"></span><span role="img" aria-label="Hikvision"></span></div></div></div>
-<section id="services" class="wrap"><h2>Одна идея. Четыре формата для выставки</h2><div class="catalog"><article><div><h3>Дизайн ролл-апов</h3><p>Выделю главное сообщение, чтобы его прочитали на ходу. Подготовлю макет под размер кассеты.</p><button class="example" data-case="0">Смотреть пример ↗</button></div><div class="sample"><img src="490372bc72.webp" alt=""></div></article><article><div><h3>Дизайн пресс-воллов</h3><p>Размещу логотипы так, чтобы они оставались в кадре и на портретах, и на групповых фото.</p><button class="example" data-case="1">Смотреть пример ↗</button></div><div class="sample"><img src="d7aab0427a.webp" alt=""></div></article><article><div><h3>Дизайн мобильных стендов</h3><p>Совмещу рисунок на секциях изогнутого стенда и оформлю тумбу в том же стиле.</p><button class="example" data-case="6">Смотреть пример ↗</button></div><div class="sample"><img src="d081cf1e3d.webp" alt=""></div></article><article><div><h3>Графика для выставочных стендов</h3><p>Распределю графику по стенам и фризу, чтобы бренд было видно из прохода, а детали продукта — вблизи.</p><button class="example" data-case="2">Смотреть пример ↗</button></div><div class="sample"><img src="ea35c1ea31.webp" alt=""></div></article></div><article id="event-kit"><img width="1536" height="1024" alt="Листовки, буклеты, бейдж и ручки с логотипом Forma" src="1cc355ba0d.webp"><div><h2>Всё для мероприятия в одном стиле</h2><p>Подготовлю графику для стенда, зоны регистрации и материалов для гостей. Вы согласуете один стиль, а я адаптирую его под каждый формат.</p><p class="range">Буклеты, листовки, бейджи, сертификаты, презентации и макеты для сувениров.</p><a class="btn" data-kind="Комплект макетов" href="#contact">Рассчитать стоимость комплекта</a></div></article></section><section id="works" class="wrap"><div class="head"><div><small>ПОРТФОЛИО</small><h2>Избранные работы</h2></div><div class="work-filters" role="group" aria-label="Фильтр по носителю">
+<section id="services" class="wrap"><h2>Одна идея. Четыре формата для выставки</h2><div class="catalog"><article><div><h3>Дизайн ролл-апов</h3><p>Крупный заголовок легко прочитать на ходу. Важные детали остаются выше края кассеты.</p><button class="example" data-case="0">Смотреть пример ↗</button></div><div class="sample"><img src="490372bc72.webp" alt=""></div></article><article><div><h3>Дизайн пресс-воллов</h3><p>Размер и шаг логотипов подобраны под два кадра — портрет спикера и групповое фото.</p><button class="example" data-case="1">Смотреть пример ↗</button></div><div class="sample"><img src="d7aab0427a.webp" alt=""></div></article><article><div><h3>Дизайн мобильных стендов</h3><p>Рисунок совпадает на стыках секций, а оформление тумбы продолжает графику стенда.</p><button class="example" data-case="6">Смотреть пример ↗</button></div><div class="sample"><img src="d081cf1e3d.webp" alt=""></div></article><article><div><h3>Графика для выставочных стендов</h3><p>С прохода видно название компании на фризе. Вблизи можно рассмотреть продукт и изучить его характеристики.</p><button class="example" data-case="2">Смотреть пример ↗</button></div><div class="sample"><img src="ea35c1ea31.webp" alt=""></div></article></div><article id="event-kit"><img width="1536" height="1024" alt="Листовки, буклеты, бейдж и ручки с логотипом Forma" src="1cc355ba0d.webp"><div><h2>Всё для мероприятия в одном стиле</h2><p>Вы согласуете один ключевой макет. На его основе дизайнер оформит стенд, зону регистрации и материалы для гостей.</p><p class="range">Буклеты, листовки, бейджи, сертификаты, презентации и макеты для сувениров.</p><a class="btn" data-kind="Комплект макетов" href="#contact">Рассчитать стоимость комплекта</a></div></article></section><section id="works" class="wrap"><div class="head"><div><small>ПОРТФОЛИО</small><h2>Избранные работы</h2></div><div class="work-filters" role="group" aria-label="Фильтр по носителю">
   <button type="button" data-filter="all" aria-pressed="true">Все работы</button>
   <button type="button" data-filter="roll" aria-pressed="false">Ролл-апы</button>
   <button type="button" data-filter="wall" aria-pressed="false">Пресс-воллы</button>
@@ -460,9 +590,64 @@ header nav { flex: 1; gap: clamp(16px, 2vw, 36px); }
 <button class="project" data-format="wall" aria-haspopup="dialog"><span class="photo" style="--x:0%;--y:100%"></span><i>↗</i><small>05 / ПРЕСС-ВОЛЛ</small><strong>Среда / Бизнес-форум</strong><span>Повторяющийся паттерн для групповых фото.</span></button>
 <button class="project" data-format="expo" aria-haspopup="dialog"><span class="photo" style="--x:100%;--y:100%"></span><i>↗</i><small>06 / ВЫСТАВОЧНЫЙ СТЕНД</small><strong>Модуль / Дизайн-выставка</strong><span>Оформление открытого стенда и стойки.</span></button>
 </div></section>
-<section id="cost" class="soft"><div class="wrap"><div class="head"><h2>Стоимость и сроки</h2><p>Демонстрационные цены за дизайн. Стоимость и срок подтвержу после просмотра материалов.</p></div><table><thead><tr><th>Макет</th><th>Срок</th><th>Стоимость</th></tr></thead><tbody><tr><th scope="row">Ролл-ап</th><td>от 2 часов*</td><td>от 5 000 ₽</td></tr><tr><th scope="row">Пресс-волл</th><td>от 1 дня</td><td>от 12 000 ₽</td></tr><tr><th scope="row">Мобильный стенд</th><td>от 2 дней</td><td>от 18 000 ₽</td></tr><tr><th scope="row">Стационарный стенд</th><td>от 3 дней</td><td>от 30 000 ₽</td></tr><tr><th scope="row">Комплект макетов</th><td>по брифу</td><td>по запросу</td></tr></tbody></table><p class="note">* Для простого ролл-апа с готовыми текстом, логотипом, изображениями и требованиями типографии. Срочность согласуем заранее.</p><a class="btn" href="#contact">Узнать цену и срок</a></div></section>
-<section id="about" class="wrap split"><figure><img alt="Демонстрационный портрет дизайнера" width="800" height="800" src="03605deef2.webp"><figcaption>Демомакет · имя и портрет условные</figcaption></figure><div><small>О дизайнере</small><h2>Алексей Орлов</h2><p>Я графический дизайнер. Помогаю производственным и медицинским компаниям подготовиться к выставкам, конференциям и семинарам.</p><p>Начинаю с плана площадки. Смотрю, откуда подходят посетители, что закроет стойка и какое сообщение должно читаться из прохода.</p><p>Вы работаете напрямую со мной. Я сам делаю макеты и отвечаю на вопросы вашей типографии. Работаю удалённо по всей России.</p></div></section>
-<section id="process" class="soft"><div class="wrap" id="terms"><h2>От брифа до приёмки макетов</h2><div class="steps"><div><em>01</em><h3>Согласуем задачу</h3><p>Уточняю размеры и дату сдачи. Фиксируем стоимость, сроки и число правок. По запросу работаем по договору.</p></div><div><em>02</em><h3>Покажу дизайн</h3><p>На визуализации вы увидите, как смотрятся текст и графика на конструкции. Согласуем направление.</p></div><div><em>03</em><h3>Внесу правки</h3><p>Соберу ваши комментарии, адаптирую графику к размерам и передам файлы по требованиям подрядчика.</p></div><div><em>04</em><h3>Гарантия</h3><p>Если типография вернёт файл из-за моей технической ошибки, бесплатно исправлю его до приёмки.</p></div></div></div></section><section class="wrap testimonials" id="reviews" aria-labelledby="reviews-title">
+<section id="cost" class="soft"><div class="wrap"><div class="head"><h2>Стоимость и сроки</h2><p>Цены в демоверсии ориентировочные. Точную стоимость и срок вы узнаете после оценки материалов.</p></div><table><thead><tr><th>Макет</th><th>Срок</th><th>Стоимость</th></tr></thead><tbody><tr><th scope="row">Ролл-ап</th><td>от 2 часов*</td><td>от 5 000 ₽</td></tr><tr><th scope="row">Пресс-волл</th><td>от 1 дня</td><td>от 12 000 ₽</td></tr><tr><th scope="row">Мобильный стенд</th><td>от 2 дней</td><td>от 18 000 ₽</td></tr><tr><th scope="row">Стационарный стенд</th><td>от 3 дней</td><td>от 30 000 ₽</td></tr><tr><th scope="row">Комплект макетов</th><td>по брифу</td><td>по запросу</td></tr></tbody></table><p class="note">* Для простого ролл-апа с готовыми текстом, логотипом, изображениями и требованиями типографии. Срочный заказ требует подтверждения срока.</p><a class="btn" href="#contact">Узнать цену и срок</a></div></section>
+<section id="about" class="wrap">
+  <h2>Преимущества</h2>
+  <div class="benefit-grid">
+    <article>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5Q12 2 20 5V20Q12 17 4 20ZM12 4V18"/><path stroke="#4969e9" d="M15 8H18M15 11H17"/></svg>
+      <h3>Работа с брендбуками</h3>
+      <p>Шрифты, цвета и охранные поля логотипа соответствуют правилам вашего бренда.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9L9 5V10L15 6V21H3ZM15 12H21V21H15"/><path stroke="#4969e9" d="M6 14H8M10 14H12M6 17H8"/></svg>
+      <h3>Отраслевая экспертиза</h3>
+      <p>Опыт работы с промышленными, медицинскими и финансовыми компаниями помогает показать сложный продукт наглядно.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20H3V4H16V10"/><path stroke="#4969e9" d="M13 13H21V21H13ZM6 10V7H9"/></svg>
+      <h3>Адаптация макетов</h3>
+      <p>Готовый дизайн можно обновить к новой выставке, изменить размеры и заменить устаревшие данные.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 17L22 12M2 16L12 21L22 16"/><path stroke="#4969e9" d="M2 8L12 3L22 8L12 13Z"/></svg>
+      <h3>Единая концепция</h3>
+      <p>Участники узнают вашу компанию по оформлению стенда, буклетам и бейджам команды.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><path stroke="#4969e9" d="M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12"/></svg>
+      <h3>Визуализация до печати</h3>
+      <p>На изображении конструкции видно, где пройдут стыки панелей и не закроет ли стойка важную надпись.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21H4V3H14L19 8V12M13 3V9H19"/><path stroke="#4969e9" d="M12 17L15 20L22 13"/></svg>
+      <h3>До приёмки типографией</h3>
+      <p>Дизайнер на связи с технологом и бесплатно исправит ошибки подготовки файла по согласованным требованиям.</p>
+    </article>
+  </div>
+</section>
+<section id="process" class="wrap">
+  <h2 id="terms">От брифа до приёмки макетов</h2>
+  <div class="timeline-demo" id="static">
+    <small>Вариант 01 · Статичный</small>
+    <ol class="timeline">
+      <li><span class="point" aria-hidden="true"></span><small>Этап 01</small><h3>Бриф и расчёт</h3><p>Вы присылаете размеры и материалы. До начала работы известны цена, срок и число раундов правок.</p></li>
+      <li><span class="point" aria-hidden="true"></span><small>Этап 02</small><h3>Дизайн</h3><p>Вы получаете первый макет и видите, как он выглядит на конструкции.</p></li>
+      <li><span class="point" aria-hidden="true"></span><small>Этап 03</small><h3>Согласование</h3><p>Вы передаёте комментарии одним списком и утверждаете макет после правок.</p></li>
+      <li><span class="point" aria-hidden="true"></span><small>Этап 04</small><h3>Подготовка к печати</h3><p>Типография получает файлы по своему шаблону. Дизайнер сопровождает их до приёмки.</p></li>
+    </ol>
+  </div>
+  <div class="timeline-demo" id="motion">
+    <small>Вариант 02 · С анимацией</small>
+    <ol class="timeline">
+      <li><span class="point" aria-hidden="true"></span><small>Этап 01</small><h3>Бриф и расчёт</h3><p>Вы присылаете размеры и материалы. До начала работы известны цена, срок и число раундов правок.</p></li>
+      <li><span class="point" aria-hidden="true"></span><small>Этап 02</small><h3>Дизайн</h3><p>Вы получаете первый макет и видите, как он выглядит на конструкции.</p></li>
+      <li><span class="point" aria-hidden="true"></span><small>Этап 03</small><h3>Согласование</h3><p>Вы передаёте комментарии одним списком и утверждаете макет после правок.</p></li>
+      <li><span class="point" aria-hidden="true"></span><small>Этап 04</small><h3>Подготовка к печати</h3><p>Типография получает файлы по своему шаблону. Дизайнер сопровождает их до приёмки.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="wrap testimonials" id="reviews" aria-labelledby="reviews-title">
   <h2 id="reviews-title">Отзывы клиентов</h2>
   <div class="review-cards">
     <article>
@@ -485,16 +670,28 @@ header nav { flex: 1; gap: clamp(16px, 2vw, 36px); }
   <p class="review-note">Демоверсия · Отзывы и подписи вымышлены</p>
 </section>
 <section class="wrap queries" id="guides"><div><h2>До заказа макета</h2><p>Три памятки для команды маркетинга</p></div><div>
-<details><summary>Как составить бриф на дизайн ролл-апа</summary><p>Начните с места установки. У входа в зал человеку нужно быстро увидеть тему и направление. У стойки продаж он может остановиться, рассмотреть продукт и считать QR-код. Для этих двух задач я по-разному расставлю акценты.</p><p>Соберите в одном письме название мероприятия, дату передачи файла в типографию, главную фразу и действие для посетителя. Приложите логотип в векторе, исходные фотографии и шаблон кассеты от производителя. На шаблоне проверьте, какая часть полотна уйдёт внутрь механизма.</p></details>
+<details><summary>Как составить бриф на дизайн ролл-апа</summary><p>Начните с места установки. У входа в зал человеку нужно быстро увидеть тему и направление. У стойки продаж он может остановиться, рассмотреть продукт и считать QR-код. Выберите главное сообщение с учётом места установки.</p><p>Соберите в одном письме название мероприятия, дату передачи файла в типографию, главную фразу и действие для посетителя. Приложите логотип в векторе, исходные фотографии и шаблон кассеты от производителя. На шаблоне проверьте, какая часть полотна уйдёт внутрь механизма.</p></details>
 <details><summary>Как проверить пресс-волл до фотосессии</summary><p>Запросите у площадки ширину фотозоны и уточните, будут ли фотографировать одного спикера или группу. На копии макета разместите силуэты людей в масштабе. Сначала посмотрите, какие логотипы останутся над плечами. Затем обрежьте изображение под вертикальный портрет.</p><p>Если в кадре остались половинки знаков, стоит поменять шаг повторения. Перед согласованием проверьте оба кадра с организатором, особенно если у партнёров разные условия размещения.</p></details>
 <details><summary>Что запросить у застройщика выставочного стенда</summary><p>Общий размер стенда не показывает, где пройдут стыки панелей. Попросите развёртки стен с размерами видимых участков, схему фриза и расположение оборудования. Отметьте на плане проход, стойку и экран.</p><p>Запросите масштаб файлов, вылеты, требования к цвету и формат передачи. Согласуйте нумерацию панелей. Тогда у дизайнера и подрядчика будет единая схема, по которой можно проверить каждый файл.</p></details></div></section>
-<section class="wrap queries" id="faq"><div><h2>Часто задаваемые вопросы</h2><p>Остались вопросы по вашему проекту?</p><a href="#contact">Задать вопрос ↗</a></div><div><details><summary>Сколько стоит разработка дизайна?</summary><p>Дизайн ролл-апа стоит от 5 000 ₽, пресс-волла — от 12 000 ₽, графики для выставочного стенда — от 30 000 ₽. Точную цену согласуем до начала работы. Мобильный стенд — от 18 000 ₽ за дизайн. Все суммы в демоверсии ориентировочные.</p></details><details><summary>Можно ли сделать ролл-ап за два часа?</summary><p>Да, если нужен простой макет и уже есть текст, логотип, изображения и требования типографии. Пришлите материалы и укажите время сдачи в печать. Я проверю, смогу ли взять срочную задачу.</p></details><details><summary>Что нужно для начала работы?</summary><p>Пришлите дату мероприятия, размеры конструкции и требования к печати. Добавьте логотип, текст и фотографии. Если пока есть только идея, расскажите, кто увидит стенд и что важно донести.</p></details><details><summary>Можно ли доработать существующий макет?</summary><p>Да. Пришлите исходный файл и список изменений. Если остались только PDF или картинка, сначала проверю, какие элементы можно отредактировать и что придётся собрать заново.</p></details><details><summary>Сколько правок входит в стоимость?</summary><p>В демопакете предусмотрено три раунда правок. Один раунд — это сводный список комментариев к одной версии. Число раундов и стоимость дополнительных изменений согласуем до старта.</p></details><details><summary>Что делать, если типография не принимает макет?</summary><p>Перешлите мне замечания технолога. Если причина в технической ошибке при подготовке файла с моей стороны, я бесплатно исправлю макет и буду сопровождать его до приёмки.</p></details><details><summary>Можно ли заказать только дизайн без изготовления?</summary><p>Да, именно эту услугу я и оказываю. Вы получаете файлы для выбранного подрядчика. Я не печатаю баннеры, не изготавливаю конструкции и не выполняю монтаж.</p></details><details><summary>Можно ли работать по договору?</summary><p>Да. Зафиксируем перечень макетов, сроки, стоимость, порядок согласования и передачи файлов. Большой проект можно разделить на этапы.</p></details><details><summary>Работаете ли вы с клиентами из других городов?</summary><p>Да, работаю удалённо по России. Могу напрямую уточнить требования у вашего подрядчика и передать ему согласованные файлы.</p></details><details><summary>Можно ли заказать сразу несколько макетов?</summary><p>Да. Укажите все форматы и даты сдачи. Сначала согласуем один ключевой макет, затем я подготовлю остальные в том же стиле.</p></details></div></section>
-<section id="contact"><div class="wrap split"><div><small>КОНТАКТ</small><h2>Обсудим вашу задачу</h2><p>Укажите размеры, дату сдачи и список макетов. Если уже есть требования типографии, приложите их к брифу.</p><p>Демоконтакты · связь пока не подключена</p><p id="email">+7 (999) 000-00-00<br>hello@example.com<br>Telegram · MAX</p></div><form><h3>Заявка на дизайн</h3><p>* Обязательные поля · Демо — данные не отправляются</p>
+<section class="wrap queries" id="faq"><div><h2>Часто задаваемые вопросы</h2><p>Остались вопросы по вашему проекту?</p><a href="#contact">Задать вопрос ↗</a></div><div><details><summary>Сколько стоит дизайн?</summary><p>Ролл-ап — от 5 000 ₽, пресс-волл — от 12 000 ₽, мобильный стенд — от 18 000 ₽, графика для стационарного стенда — от 30 000 ₽. Это ориентиры для демоверсии. Итоговая цена зависит от числа макетов и готовности материалов.</p></details>
+<details><summary>Можно ли получить макет за два часа?</summary><p>Такой срок возможен для простого ролл-апа с готовыми материалами. Укажите, когда типография ждёт файл. Дизайнер подтвердит срок до начала работы.</p></details>
+<details><summary>Что прислать для начала работы?</summary><p>Дата сдачи, размеры конструкции, шаблон типографии, текст и фотографии помогут оценить проект. Приложите логотип в векторе и брендбук, если он есть. Если пока есть только идея, опишите задачу и аудиторию.</p></details>
+<details><summary>Можно ли доработать готовый макет?</summary><p>Да. Пришлите исходник и список изменений. Если сохранились только PDF или картинка, дизайнер сначала оценит, какие элементы можно отредактировать и что потребуется восстановить.</p></details>
+<details><summary>Как заказать несколько форматов в одном стиле?</summary><p>Перечислите носители и размеры. Сначала вы утверждаете один ключевой макет. Затем дизайнер адаптирует композицию под каждый формат.</p></details>
+<details><summary>Сколько правок входит в стоимость?</summary><p>В демоверсии предусмотрено три раунда. Один раунд — сводный список комментариев к одной версии. Количество раундов и стоимость дополнительных изменений фиксируются до начала проекта.</p></details>
+<details><summary>Можно ли получить редактируемые исходники?</summary><p>Если планируете обновлять макет самостоятельно, укажите нужную программу и формат в брифе. Состав исходников и условия передачи можно согласовать до расчёта стоимости.</p></details>
+<details><summary>Кто общается с типографией?</summary><p>По договорённости дизайнер напрямую уточнит у технолога требования к файлам и передаст утверждённые макеты. Для этого достаточно контакта вашего подрядчика.</p></details>
+<details><summary>Что делать, если типография вернула файл?</summary><p>Перешлите замечания технолога. Ошибки подготовки макета по согласованным требованиям дизайнер исправит бесплатно до приёмки файла.</p></details>
+<details><summary>Можно ли заказать печать и монтаж?</summary><p>Услуга ограничена дизайном и подготовкой файлов. Конструкции, печать и монтаж вы заказываете у выбранного подрядчика.</p></details>
+<details><summary>Можно ли работать по договору и оплачивать по этапам?</summary><p>Да. В договоре можно закрепить состав работ, сроки, стоимость и порядок передачи файлов. Для большого проекта можно согласовать этапы и безналичную оплату по каждому из них.</p></details>
+<details><summary>Как согласовать конфиденциальность проекта?</summary><p>Пришлите условия NDA до передачи закрытых материалов. Ограничения на публикацию макетов в портфолио можно закрепить в договоре.</p></details>
+<details><summary>Можно ли работать удалённо на постоянной основе?</summary><p>Да, проекты ведутся по всей России. Для регулярных задач можно заранее согласовать объём работ, график и порядок согласования с вашим отделом маркетинга.</p></details></div></section>
+<section id="contact"><div class="wrap split"><div><small>КОНТАКТ</small><h2>Обсудить проект</h2><p>Укажите размеры, дату сдачи и список макетов. Если уже есть требования типографии, приложите их к брифу.</p><p>Демоконтакты · связь пока не подключена</p><p id="email">+7 (999) 000-00-00<br>hello@example.com<br>Telegram · MAX</p></div><form><h3>Заявка на дизайн</h3><p>* Обязательные поля · Демо — данные не отправляются</p>
 <div class="fields"><label>Имя *<input required placeholder="Ваше имя"></label><label>Электронная почта *<input type="email" required placeholder="name@example.com"></label></div>
 <label>Тип проекта<select><option>Выберите формат</option><option>Ролл-ап</option><option>Пресс-волл</option><option>Мобильный стенд</option><option>Стационарный стенд</option><option>Комплект макетов</option></select></label>
 <label>О проекте *<textarea required rows="3" placeholder="Укажите размеры, дату мероприятия и пожелания к макету."></textarea></label>
 <label>Приложения к брифу · только локально<input type="file" multiple></label><button class="btn">Скачать бриф</button><output aria-live="polite"></output></form></div></section>
-</main><footer class="wrap"><a class="logo" href="#top"><b aria-hidden="true"></b>Форма</a><span>Фриланс-дизайн для выставок и мероприятий</span><a href="#top">Наверх  ↑</a></footer>
+</main><footer class="wrap"><a class="logo" href="#top"><b aria-hidden="true"></b>Форма</a><span>Дизайн для выставок и мероприятий</span><a href="#top">Наверх  ↑</a></footer>
 <dialog aria-labelledby="caseTitle"><button aria-label="Закрыть">×</button><div class="photo"></div><h3 id="caseTitle"></h3><p></p></dialog><script>const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');
 function toggle(open){
   menu.setAttribute('aria-expanded',open);
@@ -505,16 +702,25 @@ menu.onclick=()=>toggle(!nav.classList.contains('open'));
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 document.querySelector('[data-kind]').onclick=e=>document.querySelector('select').value=e.currentTarget.dataset.kind;
+const motionTimeline = document.querySelector('#motion .timeline');
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    motionTimeline.classList.add('playing');
+    observer.disconnect();
+  }, {threshold: 0.2});
+  observer.observe(motionTimeline);
+}
 const modal=document.querySelector('dialog');
 const projects=[...document.querySelectorAll('.project')];
 const briefs=[
-'Промышленная конференция · 1 макет · 1 день. Гостям нужно быстро найти вход. Вынес название наверх и проверил, видно ли его за очередью на регистрацию.',
-'Деловой форум · 1 макет · 2 дня. Проверил крупность знака в портрете и в общем кадре, оставил свободное место за спикером.',
-'Выставка технологий · 4 макета · 5 дней. Разделил графику между фризом, панелями и стойкой. Ключевые слова сохранил целиком между стыками.',
+'Промышленная конференция · 1 макет · 1 день. Гостям нужно быстро найти вход. Название в верхней части ролл-апа видно поверх очереди на регистрацию.',
+'Деловой форум · 1 макет · 2 дня. Логотипы видны в портрете и на общем плане. За спикером оставлено свободное место.',
+'Выставка технологий · 4 макета · 5 дней. Графика объединяет фриз, панели и стойку. Стыки проходят между надписями.',
 'Визуализация в холле языковой школы. На вывеске — название и телефон, на стойке — лондонская графика. Фигурный указатель направляет посетителей к аудиториям.',
 'Бизнес-форум · 1 макет · 1 день. Подобрал шаг повторения логотипа для групповых фотографий и проверил поля по шаблону подрядчика.',
-'Дизайн-выставка · 3 макета · 4 дня. Вынес название выше стойки и согласовал расположение графики на соседних панелях.',
-'Выездной семинар · 2 макета · 2 дня. Совместил линии на стыках секций и проверил, что тумба не перекрывает заголовок.'];
+'Дизайн-выставка · 3 макета · 4 дня. Название видно над стойкой, а рисунок продолжается на соседних панелях.',
+'Выездной семинар · 2 макета · 2 дня. Линии совпадают на стыках секций. Заголовок расположен выше тумбы.'];
 function showCase(i){
 const pic=modal.querySelector('.photo'),card=projects[i];pic.innerHTML='';pic.style.cssText='';
 if(card?.id==='english-stand'){pic.style.background='none';const img=new Image();img.src='english-stand.webp';img.alt='Промостойка в холле школы английского языка';pic.append(img)}else if(card)pic.style.cssText=card.querySelector('.photo').style.cssText;
