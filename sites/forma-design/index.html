@@ -394,10 +394,57 @@ dialog{overflow:auto;max-height:90vh}
 @media (max-width: 620px) {
   .work-filters button { padding: 0 12px; height: 44px; font-size: 14px; }
 }
+</style><style>
+header { gap: clamp(18px, 2.4vw, 42px); white-space: nowrap; }
+header nav { flex: 1; gap: clamp(16px, 2vw, 36px); }
+.header-phone { margin-left: auto; font-weight: 520; color: var(--g); }
+.messenger { color: var(--g); }
+.phone-icon { display: none; }
+@media (min-width: 1001px) and (max-width: 1220px) {
+  header, header nav { gap: 14px; }
+  header nav, header .btn { font-size: 14px; }
+  header .btn { padding-inline: 15px; }
+}
+@media (max-width: 1000px) {
+  header { gap: 8px; }
+  header nav { display: none; }
+  header nav.open {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: min(100%, 340px);
+    padding: 14px 22px;
+    background: white;
+    color: var(--g);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 12px 36px #16192614;
+    gap: 0;
+    z-index: 8;
+  }
+  header nav a { padding-block: 11px; }
+  .header-phone { margin: 4px 0 0; border-top: 1px solid var(--line); }
+  header #menu { display: block; font-size: 23px; padding: 6px; }
+  .phone-icon { display: grid; place-items: center; margin-left: auto; width: 40px; height: 44px; }
+  .phone-icon svg { position: static; width: 20px; height: 20px; stroke-width: 1.7; stroke-linejoin: round; }
+  header .btn { margin-left: 0; }
+}
+@media (max-width: 375px) {
+  header { gap: 3px; }
+  header .btn { padding-inline: 10px; }
+}
 </style></head>
 <body id="top"><main>
 <section class="hero"><div class="wrap">
-<header><a class="logo" href="#top"><b aria-hidden="true"></b>Форма</a><nav id="nav"><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#cost">Цены</a><a href="#about">Обо мне</a><a href="#faq">Вопросы</a></nav><a href="#contact" class="btn white">Обсудить проект<i>→</i></a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню">☰</button></header>
+<header><a class="logo" href="#top"><b aria-hidden="true"></b>Форма</a><nav id="nav"><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#cost">Цены</a><a href="#about">Обо мне</a>
+  <a class="header-phone" href="#contact" title="Демонстрационный номер">+7 (999) 000-00-00</a>
+  <a class="messenger" href="#contact" title="Telegram · демоверсия">Telegram</a>
+  <a class="messenger" href="#contact" title="MAX · демоверсия">MAX</a>
+</nav>
+<a class="phone-icon" href="#contact" aria-label="Телефон и контакты">
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2Z"/></svg>
+</a><a href="#contact" class="btn white">Обсудить проект<i>→</i></a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню">☰</button></header>
 <div class="stage"><div class="intro"><h1>Дизайн для выставок и мероприятий</h1><p>Разрабатываю макеты ролл-апов, пресс-воллов и выставочных стендов. Покажу дизайн на конструкции и подготовлю файлы для вашей типографии.</p><p class="scope">Только дизайн. Печатью, изготовлением конструкций и монтажом не занимаюсь.</p><div class="stats"><a href="#cost"><strong>от 5 000 ₽</strong>Дизайн ролл-апа</a><a href="#cost"><strong>от 2 часов</strong>Макет из готовых материалов</a><a href="#terms"><strong>Гарантия</strong>До приёмки макета<br>производством</a></div><div class="buttons"><a href="#contact" class="btn ">Обсудить проект<i>→</i></a><a href="#works" class="btn white">Смотреть работы<i>↓</i></a></div></div><img class="expo" src="3334d504db.webp" fetchpriority="high" width="1402" height="1122" alt="Мобильный выставочный стенд со стойкой, ролл-ап и пресс-волл"></div></div></section>
 <div class="logos"><small>Бренды в портфолио</small><div class="track"><div class="brands"><span role="img" aria-label="М.Видео"></span><span role="img" aria-label="Пятёрочка"></span><span role="img" aria-label="ORICO"></span><span role="img" aria-label="Nescafé"></span><span role="img" aria-label="Danone"></span><span role="img" aria-label="МТС"></span><span role="img" aria-label="Hikvision"></span></div></div></div>
 <section id="services" class="wrap"><h2>Одна идея. Четыре формата для выставки</h2><div class="catalog"><article><div><h3>Дизайн ролл-апов</h3><p>Выделю главное сообщение, чтобы его прочитали на ходу. Подготовлю макет под размер кассеты.</p><button class="example" data-case="0">Смотреть пример ↗</button></div><div class="sample"><img src="490372bc72.webp" alt=""></div></article><article><div><h3>Дизайн пресс-воллов</h3><p>Размещу логотипы так, чтобы они оставались в кадре и на портретах, и на групповых фото.</p><button class="example" data-case="1">Смотреть пример ↗</button></div><div class="sample"><img src="d7aab0427a.webp" alt=""></div></article><article><div><h3>Дизайн мобильных стендов</h3><p>Совмещу рисунок на секциях изогнутого стенда и оформлю тумбу в том же стиле.</p><button class="example" data-case="6">Смотреть пример ↗</button></div><div class="sample"><img src="d081cf1e3d.webp" alt=""></div></article><article><div><h3>Графика для выставочных стендов</h3><p>Распределю графику по стенам и фризу, чтобы бренд было видно из прохода, а детали продукта — вблизи.</p><button class="example" data-case="2">Смотреть пример ↗</button></div><div class="sample"><img src="ea35c1ea31.webp" alt=""></div></article></div><article id="event-kit"><img width="1536" height="1024" alt="Листовки, буклеты, бейдж и ручки с логотипом Forma" src="1cc355ba0d.webp"><div><h2>Всё для мероприятия в одном стиле</h2><p>Подготовлю графику для стенда, зоны регистрации и материалов для гостей. Вы согласуете один стиль, а я адаптирую его под каждый формат.</p><p class="range">Буклеты, листовки, бейджи, сертификаты, презентации и макеты для сувениров.</p><a class="btn" data-kind="Комплект макетов" href="#contact">Рассчитать стоимость комплекта</a></div></article></section><section id="works" class="wrap"><div class="head"><div><small>ПОРТФОЛИО</small><h2>Избранные работы</h2></div><div class="work-filters" role="group" aria-label="Фильтр по носителю">
@@ -442,7 +489,7 @@ dialog{overflow:auto;max-height:90vh}
 <details><summary>Как проверить пресс-волл до фотосессии</summary><p>Запросите у площадки ширину фотозоны и уточните, будут ли фотографировать одного спикера или группу. На копии макета разместите силуэты людей в масштабе. Сначала посмотрите, какие логотипы останутся над плечами. Затем обрежьте изображение под вертикальный портрет.</p><p>Если в кадре остались половинки знаков, стоит поменять шаг повторения. Перед согласованием проверьте оба кадра с организатором, особенно если у партнёров разные условия размещения.</p></details>
 <details><summary>Что запросить у застройщика выставочного стенда</summary><p>Общий размер стенда не показывает, где пройдут стыки панелей. Попросите развёртки стен с размерами видимых участков, схему фриза и расположение оборудования. Отметьте на плане проход, стойку и экран.</p><p>Запросите масштаб файлов, вылеты, требования к цвету и формат передачи. Согласуйте нумерацию панелей. Тогда у дизайнера и подрядчика будет единая схема, по которой можно проверить каждый файл.</p></details></div></section>
 <section class="wrap queries" id="faq"><div><h2>Часто задаваемые вопросы</h2><p>Остались вопросы по вашему проекту?</p><a href="#contact">Задать вопрос ↗</a></div><div><details><summary>Сколько стоит разработка дизайна?</summary><p>Дизайн ролл-апа стоит от 5 000 ₽, пресс-волла — от 12 000 ₽, графики для выставочного стенда — от 30 000 ₽. Точную цену согласуем до начала работы. Мобильный стенд — от 18 000 ₽ за дизайн. Все суммы в демоверсии ориентировочные.</p></details><details><summary>Можно ли сделать ролл-ап за два часа?</summary><p>Да, если нужен простой макет и уже есть текст, логотип, изображения и требования типографии. Пришлите материалы и укажите время сдачи в печать. Я проверю, смогу ли взять срочную задачу.</p></details><details><summary>Что нужно для начала работы?</summary><p>Пришлите дату мероприятия, размеры конструкции и требования к печати. Добавьте логотип, текст и фотографии. Если пока есть только идея, расскажите, кто увидит стенд и что важно донести.</p></details><details><summary>Можно ли доработать существующий макет?</summary><p>Да. Пришлите исходный файл и список изменений. Если остались только PDF или картинка, сначала проверю, какие элементы можно отредактировать и что придётся собрать заново.</p></details><details><summary>Сколько правок входит в стоимость?</summary><p>В демопакете предусмотрено три раунда правок. Один раунд — это сводный список комментариев к одной версии. Число раундов и стоимость дополнительных изменений согласуем до старта.</p></details><details><summary>Что делать, если типография не принимает макет?</summary><p>Перешлите мне замечания технолога. Если причина в технической ошибке при подготовке файла с моей стороны, я бесплатно исправлю макет и буду сопровождать его до приёмки.</p></details><details><summary>Можно ли заказать только дизайн без изготовления?</summary><p>Да, именно эту услугу я и оказываю. Вы получаете файлы для выбранного подрядчика. Я не печатаю баннеры, не изготавливаю конструкции и не выполняю монтаж.</p></details><details><summary>Можно ли работать по договору?</summary><p>Да. Зафиксируем перечень макетов, сроки, стоимость, порядок согласования и передачи файлов. Большой проект можно разделить на этапы.</p></details><details><summary>Работаете ли вы с клиентами из других городов?</summary><p>Да, работаю удалённо по России. Могу напрямую уточнить требования у вашего подрядчика и передать ему согласованные файлы.</p></details><details><summary>Можно ли заказать сразу несколько макетов?</summary><p>Да. Укажите все форматы и даты сдачи. Сначала согласуем один ключевой макет, затем я подготовлю остальные в том же стиле.</p></details></div></section>
-<section id="contact"><div class="wrap split"><div><small>КОНТАКТ</small><h2>Обсудим вашу задачу</h2><p>Укажите размеры, дату сдачи и список макетов. Если уже есть требования типографии, приложите их к брифу.</p><p>Демоконтакты · связь пока не подключена</p><p id="email">hello@example.com<br>Telegram · @example</p></div><form><h3>Заявка на дизайн</h3><p>* Обязательные поля · Демо — данные не отправляются</p>
+<section id="contact"><div class="wrap split"><div><small>КОНТАКТ</small><h2>Обсудим вашу задачу</h2><p>Укажите размеры, дату сдачи и список макетов. Если уже есть требования типографии, приложите их к брифу.</p><p>Демоконтакты · связь пока не подключена</p><p id="email">+7 (999) 000-00-00<br>hello@example.com<br>Telegram · MAX</p></div><form><h3>Заявка на дизайн</h3><p>* Обязательные поля · Демо — данные не отправляются</p>
 <div class="fields"><label>Имя *<input required placeholder="Ваше имя"></label><label>Электронная почта *<input type="email" required placeholder="name@example.com"></label></div>
 <label>Тип проекта<select><option>Выберите формат</option><option>Ролл-ап</option><option>Пресс-волл</option><option>Мобильный стенд</option><option>Стационарный стенд</option><option>Комплект макетов</option></select></label>
 <label>О проекте *<textarea required rows="3" placeholder="Укажите размеры, дату мероприятия и пожелания к макету."></textarea></label>
