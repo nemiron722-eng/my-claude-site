@@ -564,10 +564,92 @@ header nav { flex: 1; gap: clamp(16px, 2vw, 36px); }
   header, header nav { gap: 10px; }
   header nav { font-size: 13px; }
 }
+</style><style>
+header .btn.white {
+  display: inline-flex;
+  align-items: center;
+  background: #080b12;
+  color: white;
+  padding: 4px 4px 4px 18px;
+  gap: 12px;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 500;
+}
+header .btn.white i {
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #080b12;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+}
+header .btn.white i::before {
+  transform: rotate(-45deg);
+  transition: transform .32s ease;
+}
+header .btn.white:is(:hover,:focus-visible) i::before { transform: rotate(0); }
+.nav-rail { display: contents; }
+.nav-marker { display: none; }
+@media (min-width: 1001px) {
+  header { gap: clamp(14px, 1.65vw, 36px); }
+  header nav { gap: clamp(12px, 1.3vw, 24px); }
+  .nav-rail {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #f5f6f7;
+    border-radius: 100px;
+    padding: 3px;
+    margin-inline: auto;
+  }
+  .nav-rail a {
+    position: relative;
+    padding: 8px clamp(10px, 1vw, 19px);
+    line-height: 22px;
+    border-radius: 40px;
+    transition: color .22s ease;
+  }
+  .nav-rail a:is(:hover,:focus-visible,[aria-current]) { color: #080b12; }
+  .nav-marker {
+    display: block;
+    position: absolute;
+    inset: 3px auto 3px 0;
+    border-radius: 40px;
+    background: white;
+    box-shadow: 0 1px 4px #1213170c, inset 0 0 0 1px #12131709;
+    pointer-events: none;
+  }
+  .nav-rail.ready .nav-marker {
+    transition: transform .32s cubic-bezier(.22,.75,.22,1), width .32s ease;
+  }
+  header .header-phone { margin-left: 0; }
+}
+@media (min-width: 1001px) and (max-width: 1260px) {
+  header, header nav { gap: 10px; }
+  header nav, header .btn.white { font-size: 13px; letter-spacing: 0; }
+  .nav-rail a { padding-inline: 8px; }
+  header .btn.white { padding-left: 12px; gap: 6px; }
+  header .logo { font-size: 21px; }
+}
+@media (max-width: 620px) {
+  header .btn.white { font-size: 12px; padding-left: 11px; gap: 6px; }
+  header .btn.white i { width: 28px; height: 28px; }
+}
+@media (max-width: 360px) {
+  header .btn.white i { display: none; }
+  header .btn.white { padding: 12px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-rail.ready .nav-marker, header .btn.white i::before { transition: none; }
+}
 </style></head>
 <body id="top"><main>
 <section class="hero"><div class="wrap">
-<header><a class="logo" href="#top"><b aria-hidden="true"></b>Форма</a><nav id="nav"><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#cost">Цены</a><a href="#about">Преимущества</a>
+<header><a class="logo" href="#top"><b aria-hidden="true"></b>Форма</a><nav id="nav"><div class="nav-rail"><span aria-hidden="true" class="nav-marker"></span><a href="#top" aria-current="location">Главная</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#cost">Цены</a><a href="#about">Преимущества</a>
+  </div>
   <a class="header-phone" href="#contact" title="Демонстрационный номер">+7 (999) 000-00-00</a>
   <a class="messenger" href="#contact" title="Telegram · демоверсия">Telegram</a>
   <a class="messenger" href="#contact" title="MAX · демоверсия">MAX</a>
@@ -692,7 +774,33 @@ header nav { flex: 1; gap: clamp(16px, 2vw, 36px); }
 <label>О проекте *<textarea required rows="3" placeholder="Укажите размеры, дату мероприятия и пожелания к макету."></textarea></label>
 <label>Приложения к брифу · только локально<input type="file" multiple></label><button class="btn">Скачать бриф</button><output aria-live="polite"></output></form></div></section>
 </main><footer class="wrap"><a class="logo" href="#top"><b aria-hidden="true"></b>Форма</a><span>Дизайн для выставок и мероприятий</span><a href="#top">Наверх  ↑</a></footer>
-<dialog aria-labelledby="caseTitle"><button aria-label="Закрыть">×</button><div class="photo"></div><h3 id="caseTitle"></h3><p></p></dialog><script>const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');
+<dialog aria-labelledby="caseTitle"><button aria-label="Закрыть">×</button><div class="photo"></div><h3 id="caseTitle"></h3><p></p></dialog><script>const rail = document.querySelector('.nav-rail');
+const marker = rail.querySelector('.nav-marker');
+const railLinks = [...rail.querySelectorAll('a')];
+function placeMarker(link) {
+  marker.style.width = link.offsetWidth + 'px';
+  marker.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+}
+function resetMarker() {
+  const active = railLinks.find(link => link.hash === location.hash) || railLinks[0];
+  for (const link of railLinks) link.removeAttribute('aria-current');
+  active.setAttribute('aria-current', 'location');
+  placeMarker(active);
+}
+for (const link of railLinks) {
+  link.addEventListener('pointerenter', () => placeMarker(link));
+  link.addEventListener('focus', () => placeMarker(link));
+}
+rail.addEventListener('pointerleave', resetMarker);
+rail.addEventListener('focusout', resetMarker);
+window.addEventListener('hashchange', resetMarker);
+window.addEventListener('resize', resetMarker);
+document.fonts.ready.then(() => {
+  resetMarker();
+  requestAnimationFrame(() => rail.classList.add('ready'));
+});
+resetMarker();
+const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');
 function toggle(open){
   menu.setAttribute('aria-expanded',open);
   nav.classList.toggle('open',open);
