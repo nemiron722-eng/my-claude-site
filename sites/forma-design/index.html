@@ -157,7 +157,7 @@ h2{font-size:clamp(34px,3.8vw,54px)}
 .btn:hover{background:#2f3034;transform:translateY(-2px)}
 .buttons .white:hover{background:#e6eaf0}
 :focus-visible{outline:2px solid #3279f9;outline-offset:4px}
-.logos{border-top:1px solid var(--line);border-bottom:0}
+.logos{border:0}
 .brands{color:var(--m)}.brands b:last-child{background:var(--m)}
 small{font-weight:450;letter-spacing:.04em}
 .grid{gap:24px}
@@ -474,7 +474,7 @@ header nav { flex: 1; gap: clamp(16px, 2vw, 36px); }
   text-wrap: pretty;
 }
 #terms { text-align: center; margin: 0; }
-.timeline-demo { padding-top: 54px; }
+.timeline-demo { padding-top: 14px; }
 .timeline-demo > small { display: block; text-align: center; color: var(--m); }
 .timeline {
   list-style: none;
@@ -507,39 +507,8 @@ header nav { flex: 1; gap: clamp(16px, 2vw, 36px); }
   border-radius: 50%;
   background: #16171c;
 }
-#motion .point, #motion li:not(:last-child)::after { background: #4567e4; }
-#motion li:last-child .point {
-  inset: 0 auto auto 0;
-  width: 24px;
-  height: 24px;
-  box-shadow: 0 0 20px #7986ff80;
-}
-#motion li:last-child .point::before {
-  content: "";
-  position: absolute;
-  left: 7px;
-  top: 5px;
-  width: 7px;
-  height: 10px;
-  border: solid white;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-.timeline li { --delay: 0s; }
-.timeline li:nth-child(2) { --delay: .48s; }
-.timeline li:nth-child(3) { --delay: .96s; }
-.timeline li:nth-child(4) { --delay: 1.44s; }
 @media (hover:hover) {
   .benefit-grid article:hover { box-shadow: -8px 0 28px #5786ff20, 10px 6px 26px #8454ff1c; }
-}
-@media (prefers-reduced-motion:no-preference) {
-  .playing li:not(:last-child)::after { animation: trace .48s linear var(--delay) both; }
-  .playing .point { animation: light .42s ease var(--delay) backwards; }
-  @keyframes trace { from { transform: scaleX(0); } }
-  @keyframes light {
-    0% { background: #cdd1db; box-shadow: none; }
-    55% { box-shadow: 0 0 18px 5px #7f89ff66; }
-  }
 }
 @media(max-width:1100px) {
   .benefit-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -551,14 +520,13 @@ header nav { flex: 1; gap: clamp(16px, 2vw, 36px); }
   .timeline li { padding: 0 0 36px 44px; }
   .timeline li:last-child { padding-bottom: 0; }
   .timeline li:not(:last-child)::before, .timeline li:not(:last-child)::after { left: 12px; width: 1px; height: 100%; }
-  .playing li:not(:last-child)::after { animation-name: trace-down; }
-  @keyframes trace-down { from { transform: scaleY(0); } }
+
 }
 @media(max-width:620px) {
   .benefit-grid { grid-template-columns: 1fr; margin-top: 26px; }
   .benefit-grid svg { margin-bottom: 20px; }
   #about .benefit-grid p, .timeline p { font-size: 16px; }
-  .timeline-demo { padding-top: 36px; }
+  .timeline-demo { padding-top: 4px; }
 }
 @media(min-width:1001px) and (max-width:1120px) {
   header, header nav { gap: 10px; }
@@ -671,6 +639,37 @@ header .discuss:is(:hover,:focus-visible) {
 @media (prefers-reduced-motion:reduce) {
   header .discuss, .discuss .arrow-disc { transition: none; }
 }
+</style><style>
+#works .project .view-work {
+  margin-top: auto;
+  padding-top: 18px;
+  color: #254fc2;
+  font-size: 15px;
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+.project:is(:hover, :focus-visible) .view-work { text-decoration: underline; }
+.guide-list {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(24px, 3vw, 56px);
+  margin-top: 44px;
+}
+.guide-list article { border-top: 1px solid #cdd2de; padding-top: 24px; }
+.guide-list h3 { font-size: clamp(23px,2vw,30px); line-height: 1.14; text-wrap: balance; }
+.guide-list p { margin: 20px 0; line-height: 1.5; }
+.guide-list ul {
+  padding: 0 0 0 1.1em;
+  margin: 0;
+  color: var(--m);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.guide-list li { padding-left: 4px; margin-top: 12px; }
+.guide-list li::marker { color: #4264cf; }
+@media (max-width: 900px) {
+  .guide-list { grid-template-columns: 1fr; margin-top: 28px; gap: 36px; }
+}
 </style></head>
 <body id="top"><main>
 <section class="hero"><div class="wrap">
@@ -696,12 +695,12 @@ header .discuss:is(:hover,:focus-visible) {
   <button type="button" data-filter="wall" aria-pressed="false">Пресс-воллы</button>
   <button type="button" data-filter="expo" aria-pressed="false">Выставочные стенды</button>
   <button type="button" data-filter="counter" aria-pressed="false">Промостойки</button>
-</div></div><div class="grid"><button class="project" data-format="roll" aria-haspopup="dialog"><span class="photo" style="--x:0%;--y:0%"></span><i>↗</i><small>01 / РОЛЛ-АП</small><strong>Вектор / Конференция</strong><span>Контрастная типографика для входной зоны.</span></button>
-<button class="project" data-format="wall" aria-haspopup="dialog"><span class="photo" style="--x:100%;--y:0%"></span><i>↗</i><small>02 / ПРЕСС-ВОЛЛ</small><strong>Контур / Фотозона</strong><span>Фирменный паттерн и читаемый логотип в кадре.</span></button>
-<button class="project" data-format="expo" aria-haspopup="dialog"><span class="photo" style="--x:0%;--y:50%"></span><i>↗</i><small>03 / ВЫСТАВОЧНЫЙ СТЕНД</small><strong>Сдвиг / Экспозиция</strong><span>Графика для стен, стойки и зонирования.</span></button>
-<button id="english-stand" class="project" data-format="counter" aria-haspopup="dialog"><span class="photo" style="background:url('english-stand.webp') center / contain no-repeat"></span><i>↗</i><small>04 / ПРОМОСТОЙКА</small><strong>Центр английского языка</strong><span>Промостойка с вывеской и фигурным указателем.</span></button>
-<button class="project" data-format="wall" aria-haspopup="dialog"><span class="photo" style="--x:0%;--y:100%"></span><i>↗</i><small>05 / ПРЕСС-ВОЛЛ</small><strong>Среда / Бизнес-форум</strong><span>Повторяющийся паттерн для групповых фото.</span></button>
-<button class="project" data-format="expo" aria-haspopup="dialog"><span class="photo" style="--x:100%;--y:100%"></span><i>↗</i><small>06 / ВЫСТАВОЧНЫЙ СТЕНД</small><strong>Модуль / Дизайн-выставка</strong><span>Оформление открытого стенда и стойки.</span></button>
+</div></div><div class="grid"><button class="project" data-format="roll" aria-haspopup="dialog"><span class="photo" style="--x:0%;--y:0%"></span><small>01 / РОЛЛ-АП</small><strong>Вектор / Конференция</strong><span>Контрастная типографика для входной зоны.</span><span class="view-work">Посмотреть проект</span></button>
+<button class="project" data-format="wall" aria-haspopup="dialog"><span class="photo" style="--x:100%;--y:0%"></span><small>02 / ПРЕСС-ВОЛЛ</small><strong>Контур / Фотозона</strong><span>Фирменный паттерн и читаемый логотип в кадре.</span><span class="view-work">Посмотреть проект</span></button>
+<button class="project" data-format="expo" aria-haspopup="dialog"><span class="photo" style="--x:0%;--y:50%"></span><small>03 / ВЫСТАВОЧНЫЙ СТЕНД</small><strong>Сдвиг / Экспозиция</strong><span>Графика для стен, стойки и зонирования.</span><span class="view-work">Посмотреть проект</span></button>
+<button id="english-stand" class="project" data-format="counter" aria-haspopup="dialog"><span class="photo" style="background:url('english-stand.webp') center / contain no-repeat"></span><small>04 / ПРОМОСТОЙКА</small><strong>Центр английского языка</strong><span>Промостойка с вывеской и фигурным указателем.</span><span class="view-work">Посмотреть проект</span></button>
+<button class="project" data-format="wall" aria-haspopup="dialog"><span class="photo" style="--x:0%;--y:100%"></span><small>05 / ПРЕСС-ВОЛЛ</small><strong>Среда / Бизнес-форум</strong><span>Повторяющийся паттерн для групповых фото.</span><span class="view-work">Посмотреть проект</span></button>
+<button class="project" data-format="expo" aria-haspopup="dialog"><span class="photo" style="--x:100%;--y:100%"></span><small>06 / ВЫСТАВОЧНЫЙ СТЕНД</small><strong>Модуль / Дизайн-выставка</strong><span>Оформление открытого стенда и стойки.</span><span class="view-work">Посмотреть проект</span></button>
 </div></section>
 <section id="cost" class="soft"><div class="wrap"><div class="head"><h2>Стоимость и сроки</h2><p>Цены в демоверсии ориентировочные. Точную стоимость и срок вы узнаете после оценки материалов.</p></div><table><thead><tr><th>Макет</th><th>Срок</th><th>Стоимость</th></tr></thead><tbody><tr><th scope="row">Ролл-ап</th><td>от 2 часов*</td><td>от 5 000 ₽</td></tr><tr><th scope="row">Пресс-волл</th><td>от 1 дня</td><td>от 12 000 ₽</td></tr><tr><th scope="row">Мобильный стенд</th><td>от 2 дней</td><td>от 18 000 ₽</td></tr><tr><th scope="row">Стационарный стенд</th><td>от 3 дней</td><td>от 30 000 ₽</td></tr><tr><th scope="row">Комплект макетов</th><td>по брифу</td><td>по запросу</td></tr></tbody></table><p class="note">* Для простого ролл-апа с готовыми текстом, логотипом, изображениями и требованиями типографии. Срочный заказ требует подтверждения срока.</p><a class="btn" href="#contact">Узнать цену и срок</a></div></section>
 <section id="about" class="wrap">
@@ -742,7 +741,7 @@ header .discuss:is(:hover,:focus-visible) {
 <section id="process" class="wrap">
   <h2 id="terms">От брифа до приёмки макетов</h2>
   <div class="timeline-demo" id="static">
-    <small>Вариант 01 · Статичный</small>
+
     <ol class="timeline">
       <li><span class="point" aria-hidden="true"></span><small>Этап 01</small><h3>Бриф и расчёт</h3><p>Вы присылаете размеры и материалы. До начала работы известны цена, срок и число раундов правок.</p></li>
       <li><span class="point" aria-hidden="true"></span><small>Этап 02</small><h3>Дизайн</h3><p>Вы получаете первый макет и видите, как он выглядит на конструкции.</p></li>
@@ -750,15 +749,7 @@ header .discuss:is(:hover,:focus-visible) {
       <li><span class="point" aria-hidden="true"></span><small>Этап 04</small><h3>Подготовка к печати</h3><p>Типография получает файлы по своему шаблону. Дизайнер сопровождает их до приёмки.</p></li>
     </ol>
   </div>
-  <div class="timeline-demo" id="motion">
-    <small>Вариант 02 · С анимацией</small>
-    <ol class="timeline">
-      <li><span class="point" aria-hidden="true"></span><small>Этап 01</small><h3>Бриф и расчёт</h3><p>Вы присылаете размеры и материалы. До начала работы известны цена, срок и число раундов правок.</p></li>
-      <li><span class="point" aria-hidden="true"></span><small>Этап 02</small><h3>Дизайн</h3><p>Вы получаете первый макет и видите, как он выглядит на конструкции.</p></li>
-      <li><span class="point" aria-hidden="true"></span><small>Этап 03</small><h3>Согласование</h3><p>Вы передаёте комментарии одним списком и утверждаете макет после правок.</p></li>
-      <li><span class="point" aria-hidden="true"></span><small>Этап 04</small><h3>Подготовка к печати</h3><p>Типография получает файлы по своему шаблону. Дизайнер сопровождает их до приёмки.</p></li>
-    </ol>
-  </div>
+
 </section>
 <section class="wrap testimonials" id="reviews" aria-labelledby="reviews-title">
   <h2 id="reviews-title">Отзывы клиентов</h2>
@@ -782,10 +773,38 @@ header .discuss:is(:hover,:focus-visible) {
   </div>
   <p class="review-note">Демоверсия · Отзывы и подписи вымышлены</p>
 </section>
-<section class="wrap queries" id="guides"><div><h2>До заказа макета</h2><p>Три памятки для команды маркетинга</p></div><div>
-<details><summary>Как составить бриф на дизайн ролл-апа</summary><p>Начните с места установки. У входа в зал человеку нужно быстро увидеть тему и направление. У стойки продаж он может остановиться, рассмотреть продукт и считать QR-код. Выберите главное сообщение с учётом места установки.</p><p>Соберите в одном письме название мероприятия, дату передачи файла в типографию, главную фразу и действие для посетителя. Приложите логотип в векторе, исходные фотографии и шаблон кассеты от производителя. На шаблоне проверьте, какая часть полотна уйдёт внутрь механизма.</p></details>
-<details><summary>Как проверить пресс-волл до фотосессии</summary><p>Запросите у площадки ширину фотозоны и уточните, будут ли фотографировать одного спикера или группу. На копии макета разместите силуэты людей в масштабе. Сначала посмотрите, какие логотипы останутся над плечами. Затем обрежьте изображение под вертикальный портрет.</p><p>Если в кадре остались половинки знаков, стоит поменять шаг повторения. Перед согласованием проверьте оба кадра с организатором, особенно если у партнёров разные условия размещения.</p></details>
-<details><summary>Что запросить у застройщика выставочного стенда</summary><p>Общий размер стенда не показывает, где пройдут стыки панелей. Попросите развёртки стен с размерами видимых участков, схему фриза и расположение оборудования. Отметьте на плане проход, стойку и экран.</p><p>Запросите масштаб файлов, вылеты, требования к цвету и формат передачи. Согласуйте нумерацию панелей. Тогда у дизайнера и подрядчика будет единая схема, по которой можно проверить каждый файл.</p></details></div></section>
+<section class="wrap" id="guides">
+  <h2>До заказа макета</h2>
+  <div class="guide-list">
+    <article id="rollup-brief">
+      <h3>Что прислать для дизайна ролл-апа?</h3>
+      <p>Начните с места установки и одной главной фразы. У входа посетителю важно найти зал, у стенда — понять, что вы предлагаете.</p>
+      <ul>
+        <li>Запросите у поставщика шаблон кассеты с границей видимой части полотна.</li>
+        <li>Приложите логотип в векторе, фотографии и утверждённый текст.</li>
+        <li>Укажите, куда ведёт QR-код, и проверьте ссылку с телефона.</li>
+      </ul>
+    </article>
+    <article id="presswall-brief">
+      <h3>Как проверить пресс-волл до печати?</h3>
+      <p>Попросите два варианта кадра с силуэтами людей в масштабе — портрет спикера и групповое фото.</p>
+      <ul>
+        <li>Уточните ширину фотозоны и сколько человек будет в кадре.</li>
+        <li>Передайте логотипы партнёров и требования к их размеру и расположению.</li>
+        <li>Проверьте, какие знаки видны над плечами и какие обрезаются по краям портрета.</li>
+      </ul>
+    </article>
+    <article id="stand-brief">
+      <h3>Что запросить у застройщика стенда?</h3>
+      <p>Попросите план стенда и развёртки каждой стены. По ним дизайнер увидит границы панелей и места стыков.</p>
+      <ul>
+        <li>Отметьте на плане проход, стойку, экран и оборудование.</li>
+        <li>Уточните размеры фриза и видимых частей панелей, согласуйте их нумерацию.</li>
+        <li>Запросите требования к масштабу, вылетам, цвету и формату файлов.</li>
+      </ul>
+    </article>
+  </div>
+</section>
 <section class="wrap queries" id="faq"><div><h2>Часто задаваемые вопросы</h2><p>Остались вопросы по вашему проекту?</p><a href="#contact">Задать вопрос ↗</a></div><div><details><summary>Сколько стоит дизайн?</summary><p>Ролл-ап — от 5 000 ₽, пресс-волл — от 12 000 ₽, мобильный стенд — от 18 000 ₽, графика для стационарного стенда — от 30 000 ₽. Это ориентиры для демоверсии. Итоговая цена зависит от числа макетов и готовности материалов.</p></details>
 <details><summary>Можно ли получить макет за два часа?</summary><p>Такой срок возможен для простого ролл-апа с готовыми материалами. Укажите, когда типография ждёт файл. Дизайнер подтвердит срок до начала работы.</p></details>
 <details><summary>Что прислать для начала работы?</summary><p>Дата сдачи, размеры конструкции, шаблон типографии, текст и фотографии помогут оценить проект. Приложите логотип в векторе и брендбук, если он есть. Если пока есть только идея, опишите задачу и аудиторию.</p></details>
@@ -841,15 +860,6 @@ menu.onclick=()=>toggle(!nav.classList.contains('open'));
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 document.querySelector('[data-kind]').onclick=e=>document.querySelector('select').value=e.currentTarget.dataset.kind;
-const motionTimeline = document.querySelector('#motion .timeline');
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    motionTimeline.classList.add('playing');
-    observer.disconnect();
-  }, {threshold: 0.2});
-  observer.observe(motionTimeline);
-}
 const modal=document.querySelector('dialog');
 const projects=[...document.querySelectorAll('.project')];
 const briefs=[
