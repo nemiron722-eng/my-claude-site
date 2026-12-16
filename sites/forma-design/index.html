@@ -565,32 +565,6 @@ header nav { flex: 1; gap: clamp(16px, 2vw, 36px); }
   header nav { font-size: 13px; }
 }
 </style><style>
-header .btn.white {
-  display: inline-flex;
-  align-items: center;
-  background: #080b12;
-  color: white;
-  padding: 4px 4px 4px 18px;
-  gap: 12px;
-  min-width: 0;
-  font-size: 15px;
-  line-height: 1;
-  font-weight: 500;
-}
-header .btn.white i {
-  display: grid;
-  place-items: center;
-  background: white;
-  color: #080b12;
-  border-radius: 50%;
-  width: 34px;
-  height: 34px;
-}
-header .btn.white i::before {
-  transform: rotate(-45deg);
-  transition: transform .32s ease;
-}
-header .btn.white:is(:hover,:focus-visible) i::before { transform: rotate(0); }
 .nav-rail { display: contents; }
 .nav-marker { display: none; }
 @media (min-width: 1001px) {
@@ -631,19 +605,71 @@ header .btn.white:is(:hover,:focus-visible) i::before { transform: rotate(0); }
   header, header nav { gap: 10px; }
   header nav, header .btn.white { font-size: 13px; letter-spacing: 0; }
   .nav-rail a { padding-inline: 8px; }
-  header .btn.white { padding-left: 12px; gap: 6px; }
+
   header .logo { font-size: 21px; }
 }
 @media (max-width: 620px) {
-  header .btn.white { font-size: 12px; padding-left: 11px; gap: 6px; }
-  header .btn.white i { width: 28px; height: 28px; }
+
+
 }
 @media (max-width: 360px) {
-  header .btn.white i { display: none; }
-  header .btn.white { padding: 12px 10px; }
+
+
 }
 @media (prefers-reduced-motion: reduce) {
-  .nav-rail.ready .nav-marker, header .btn.white i::before { transition: none; }
+  .nav-rail.ready .nav-marker { transition: none; }
+}
+</style><style>
+header .discuss {
+  --disc: 40px;
+  --space: 24px;
+  --reserve: calc(var(--disc) + 16px);
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  min-width: 0;
+  height: calc(var(--disc) + 8px);
+  padding: 4px var(--reserve) 4px var(--space);
+  background: #080b12;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  transition: padding .5s cubic-bezier(.4,0,.2,1);
+}
+.discuss .arrow-disc {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  height: var(--disc);
+  background: white;
+  color: #080b12;
+  border-radius: 50%;
+  transition: right .5s cubic-bezier(.4,0,.2,1), transform .5s cubic-bezier(.4,0,.2,1);
+}
+.discuss svg { position: static; width: 16px; height: 16px; stroke-width: 2; }
+header .discuss:is(:hover,:focus-visible) {
+  padding-inline: var(--reserve) var(--space);
+  transform: none;
+  background: #080b12;
+}
+.discuss:is(:hover,:focus-visible) .arrow-disc {
+  right: calc(100% - var(--disc) - 4px);
+  transform: rotate(45deg);
+}
+@media (min-width:1001px) and (max-width:1120px), (max-width:620px) {
+  header .discuss { --disc: 32px; --space: 13px; --reserve: 41px; font-size: 12px; }
+}
+@media (max-width:360px) {
+  header .phone-icon { display: none; }
+  header #menu { padding-inline: 0; width: 25px; }
+  header .logo { font-size: 18px; }
+  header .discuss { margin-left: auto; --disc: 26px; --space: 9px; --reserve: 33px; font-size: 11px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  header .discuss, .discuss .arrow-disc { transition: none; }
 }
 </style></head>
 <body id="top"><main>
@@ -656,7 +682,12 @@ header .btn.white:is(:hover,:focus-visible) i::before { transform: rotate(0); }
 </nav>
 <a class="phone-icon" href="#contact" aria-label="Телефон и контакты">
   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2Z"/></svg>
-</a><a href="#contact" class="btn white">Обсудить проект<i>→</i></a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню">☰</button></header>
+</a><a href="#contact" class="btn discuss">
+  <span>Обсудить проект</span>
+  <span class="arrow-disc" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+  </span>
+</a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню">☰</button></header>
 <div class="stage"><div class="intro"><h1>Дизайн для выставок и мероприятий</h1><p>Макеты ролл-апов, пресс-воллов и выставочных стендов. До печати вы увидите дизайн на конструкции и получите файлы для своей типографии.</p><p class="scope">Услуга включает только дизайн. Печать, изготовление и монтаж — у вашего подрядчика.</p><div class="stats"><a href="#cost"><strong>от 5 000 ₽</strong>Дизайн ролл-апа</a><a href="#cost"><strong>от 2 часов</strong>Макет из готовых материалов</a><a href="#terms"><strong>Гарантия</strong>До приёмки макета<br>производством</a></div><div class="buttons"><a href="#contact" class="btn ">Обсудить проект<i>→</i></a><a href="#works" class="btn white">Смотреть работы<i>↓</i></a></div></div><img class="expo" src="3334d504db.webp" fetchpriority="high" width="1402" height="1122" alt="Мобильный выставочный стенд со стойкой, ролл-ап и пресс-волл"></div></div></section>
 <div class="logos"><small>Бренды в портфолио</small><div class="track"><div class="brands"><span role="img" aria-label="М.Видео"></span><span role="img" aria-label="Пятёрочка"></span><span role="img" aria-label="ORICO"></span><span role="img" aria-label="Nescafé"></span><span role="img" aria-label="Danone"></span><span role="img" aria-label="МТС"></span><span role="img" aria-label="Hikvision"></span></div></div></div>
 <section id="services" class="wrap"><h2>Одна идея. Четыре формата для выставки</h2><div class="catalog"><article><div><h3>Дизайн ролл-апов</h3><p>Крупный заголовок легко прочитать на ходу. Важные детали остаются выше края кассеты.</p><button class="example" data-case="0">Смотреть пример ↗</button></div><div class="sample"><img src="490372bc72.webp" alt=""></div></article><article><div><h3>Дизайн пресс-воллов</h3><p>Размер и шаг логотипов подобраны под два кадра — портрет спикера и групповое фото.</p><button class="example" data-case="1">Смотреть пример ↗</button></div><div class="sample"><img src="d7aab0427a.webp" alt=""></div></article><article><div><h3>Дизайн мобильных стендов</h3><p>Рисунок совпадает на стыках секций, а оформление тумбы продолжает графику стенда.</p><button class="example" data-case="6">Смотреть пример ↗</button></div><div class="sample"><img src="d081cf1e3d.webp" alt=""></div></article><article><div><h3>Графика для выставочных стендов</h3><p>С прохода видно название компании на фризе. Вблизи можно рассмотреть продукт и изучить его характеристики.</p><button class="example" data-case="2">Смотреть пример ↗</button></div><div class="sample"><img src="ea35c1ea31.webp" alt=""></div></article></div><article id="event-kit"><img width="1536" height="1024" alt="Листовки, буклеты, бейдж и ручки с логотипом Forma" src="1cc355ba0d.webp"><div><h2>Всё для мероприятия в одном стиле</h2><p>Вы согласуете один ключевой макет. На его основе дизайнер оформит стенд, зону регистрации и материалы для гостей.</p><p class="range">Буклеты, листовки, бейджи, сертификаты, презентации и макеты для сувениров.</p><a class="btn" data-kind="Комплект макетов" href="#contact">Рассчитать стоимость комплекта</a></div></article></section><section id="works" class="wrap"><div class="head"><div><small>ПОРТФОЛИО</small><h2>Избранные работы</h2></div><div class="work-filters" role="group" aria-label="Фильтр по носителю">
