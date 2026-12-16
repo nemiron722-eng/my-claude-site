@@ -1,0 +1,100 @@
+@font-face{font-family:FormaSans;src:url(GoogleSans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#121317;--copy:#45474d;--paper:#f7f8fa;--edge:rgba(33,34,38,.10);--pale:#eff2f7;--ease:cubic-bezier(.22,1,.36,1);--flow:clamp(54px,4.6vw,72px);--aura:radial-gradient(ellipse 42% 52% at 24% 26%,#4285f427,transparent),radial-gradient(ellipse 44% 50% at 32% 75%,#ea43351c,transparent),radial-gradient(ellipse 42% 52% at 56% 24%,#fbbc041b,transparent),radial-gradient(ellipse 36% 52% at 75% 38%,#34a85317,transparent),radial-gradient(ellipse 40% 40% at 75% 74%,#9334e61e,transparent)}
+body,body *{font-family:FormaSans,Arial,sans-serif}
+body{color:var(--ink);font-synthesis:none}
+:focus-visible{outline:2px solid #2365cb;outline-offset:4px}
+body.landing{--g:var(--ink);--m:var(--copy);--line:var(--edge)}
+main>section.wrap,#cost,#contact{padding-block:var(--flow)}
+#process-b{padding-top:0}
+main .intro h1{font-size:min(68px,11.2cqw);font-weight:450;line-height:1.088;letter-spacing:-.02em;font-variation-settings:"opsz" 72;margin-bottom:24px}
+main .intro p{font-variation-settings:"opsz" 20;letter-spacing:0}
+main h2{line-height:1.075;font-weight:450;font-variation-settings:"opsz" 54}
+#services .catalog h3{line-height:1.125;letter-spacing:-.2px;font-variation-settings:"opsz" 32}
+.stage{isolation:isolate}
+.stage:before,.stage .expo{grid-area:1/2}
+.stage:before{content:"";width:114%;margin-left:-7%;height:115%;background:var(--aura);filter:blur(32px);pointer-events:none}
+.stage .expo{mix-blend-mode:multiply;position:relative}
+.stats{margin-block:32px}
+.stats strong{font-variation-settings:"opsz" 28}
+header .btn.discuss,main .buttons .btn,main .btn,#contact form .btn{background:var(--ink);color:white;min-height:48px;height:auto;padding:12px 24px;font-weight:430;font-size:17px;line-height:24px;letter-spacing:.16px;border:0;border-radius:99px;transition:background .2s var(--ease),color .2s}
+header .btn.discuss{font-size:15px;min-height:44px;padding:10px 20px;--space:20px}
+header .btn.discuss:is(:hover,:focus-visible){padding:10px 20px}
+header .btn.discuss:is(:hover,:focus-visible),main .btn:hover,main .buttons .btn:hover,#contact form .btn:hover{background:#2f3034}
+main .buttons{gap:12px}
+main .buttons .btn.white{background:var(--pale);color:var(--ink);box-shadow:inset 0 0 0 1px #2122260f}
+main .buttons .btn.white:hover{background:#e5e9f1}
+#faq a[href="#contact"]{border:1px solid #dadce0;color:var(--ink);font-weight:430}
+#services .catalog{gap:24px}
+#services .catalog article,#reviews article{background:var(--paper);border-radius:24px}
+.catalog button.example{min-height:44px;margin-block:8px -8px}
+#about .benefit-grid article{background:#fff;border:1px solid var(--edge);border-radius:20px;padding:clamp(22px,2.3vw,32px)}
+#about .benefit-grid svg{width:38px;height:38px;margin-bottom:24px;stroke:var(--ink)}
+.benefit-grid h3,.numbers h3,.editorial h3{font-weight:450;line-height:1.16;font-variation-settings:"opsz" 26;letter-spacing:-.3px}
+#reviews .signature span{font-size:14.5px;line-height:1.45;letter-spacing:.16px}
+#guides .guide-list{gap:24px}
+.guide-list a{background:white;border-radius:16px;border:1px solid var(--edge);overflow:hidden;transition:transform .2s var(--ease),box-shadow .2s,border-color .2s}
+#guides .guide-art{aspect-ratio:1.45;border-radius:0;background-size:300% auto}
+#guides h3{font:500 20px/1.26 FormaSans,Arial,sans-serif;letter-spacing:-.15px;margin:22px 20px 0;text-wrap:pretty}
+#guides p{font-size:16px;line-height:1.45;margin:12px 20px 24px}
+#guides .read-guide{padding:0 20px 24px;color:var(--ink)}
+#contact{isolation:isolate;overflow:hidden;background:var(--ink)}
+#contact form{position:relative;border-radius:24px;padding:clamp(22px,2.5vw,36px);color:var(--ink)}
+#contact form:before{content:"";position:absolute;inset:-48px;z-index:-1;background:var(--aura);filter:blur(30px);pointer-events:none}
+#contact :is(input,textarea,select){border-radius:12px}
+@media(hover:hover){
+.guide-list a:is(:hover,:focus-visible){transform:translateY(-3px);border-color:#3186ff59;box-shadow:0 10px 28px #0f172a14}
+.project .photo{transition:background-size .35s var(--ease)}
+.project:not(#english-stand):hover .photo{background-size:209% 314%}
+}
+@media(max-width:1150px){
+main .buttons .btn{font-size:15px;padding-inline:14px}
+header .btn.discuss,header .btn.discuss:is(:hover,:focus-visible){font-size:14px;padding:10px 14px}
+#services .catalog{gap:16px}
+}
+@media(max-width:900px){
+.stage:before,.stage .expo{grid-area:2/1}
+.stage:before{width:100%;margin:0}
+main .intro h1{font-size:min(58px,10.6vw);margin-bottom:18px}
+}
+@media(max-width:767px){
+:root{--flow:38px;--pad:20px}
+main .intro h1{font-size:clamp(32px,9.75vw,44px);line-height:1.13;letter-spacing:-.018em;font-variation-settings:"opsz" 40}
+main .intro p{font-size:17px;line-height:25px}
+main h2{font-size:34px;line-height:38px;letter-spacing:-.68px;font-variation-settings:"opsz" 34}
+main .stats{margin:24px 0;grid-template-columns:31% 35% 34%}
+main .stats a{font-size:13px;letter-spacing:0;line-height:18px}
+main .stats strong{font-size:clamp(16px,4.7vw,23px);line-height:1.15}
+main .buttons{gap:8px}
+main .buttons .btn{font-size:15px;line-height:22px;min-height:46px;padding:10px 0;gap:4px}
+header .btn.discuss,header .btn.discuss:is(:hover,:focus-visible){font-size:13px;padding:8px 12px;gap:4px;min-height:40px}
+#menu{min-width:40px;min-height:44px}
+#services .catalog h3{font-size:22px;line-height:25px;font-variation-settings:"opsz" 22}
+#services .catalog p,.benefit-grid p{font-size:16px;line-height:23px}
+#services .catalog article{padding:22px 12px 22px 20px;grid-template-columns:minmax(0,57fr) minmax(0,43fr)}
+#guides .guide-list{gap:20px}
+#about .benefit-grid svg{margin-bottom:18px}
+#contact form{padding:20px}
+.logos .brands{flex-wrap:wrap;justify-content:center;gap:4px 5%;--scale:.56px}
+.logos .brands [role=img]{flex:0 0 20%;margin:0;height:40px}
+}
+@media(max-width:420px){
+main .buttons .btn i,header .discuss .arrow-disc{display:none}
+main .buttons .btn{font-size:clamp(13px,3.8vw,15px)}
+}
+@media(max-width:365px){
+:root{--pad:16px}
+main .stats a{font-size:12px}
+main .stats strong{font-size:15px}
+#services .catalog article{grid-template-columns:62% 38%;padding-left:16px}
+#services .catalog h3{font-size:20px}
+header .btn.discuss,header .btn.discuss:is(:hover,:focus-visible){font-size:12px;padding:8px}
+}
+body.reading{font:400 17px/27px FormaSans,Arial,sans-serif;color:var(--ink)}
+.reading h1{font-size:clamp(36px,3.8vw,52px);line-height:1.2;font-weight:500;letter-spacing:-.02em;color:#212226;font-variation-settings:"opsz" 72}
+.reading h2{font-size:32px;line-height:36px;font-weight:450;letter-spacing:-.01em}
+.reading header{margin:clamp(36px,5vw,84px) 0}
+.reading aside{background:var(--paper);border-radius:20px}
+.reading footer a:last-child{padding:12px 24px;background:var(--ink);line-height:24px}
+@media(max-width:760px){body.reading{font-size:16px;line-height:25.6px}.reading h1{font-size:32px;font-variation-settings:"opsz" 38}.reading h2{font-size:26px;line-height:31px}.reading aside{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.guide-list a:hover{transform:none}}
+#guides .guide-art{aspect-ratio:1.13}
