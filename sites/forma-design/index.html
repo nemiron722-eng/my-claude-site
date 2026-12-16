@@ -655,18 +655,12 @@ header .discuss:is(:hover,:focus-visible) {
   gap: clamp(24px, 3vw, 56px);
   margin-top: 44px;
 }
-.guide-list article { border-top: 1px solid #cdd2de; padding-top: 24px; }
-.guide-list h3 { font-size: clamp(23px,2vw,30px); line-height: 1.14; text-wrap: balance; }
-.guide-list p { margin: 20px 0; line-height: 1.5; }
-.guide-list ul {
-  padding: 0 0 0 1.1em;
-  margin: 0;
-  color: var(--m);
-  font-size: 16px;
-  line-height: 1.5;
-}
-.guide-list li { padding-left: 4px; margin-top: 12px; }
-.guide-list li::marker { color: #4264cf; }
+.guide-art { display:block; aspect-ratio:1; background: url(guides.webp) var(--pos) center / 300% 100%; border-radius:24px; }
+.guide-list a { display:flex; flex-direction:column; }
+.guide-list h3 { margin:24px 0 0; font-size:clamp(23px,2vw,32px); line-height:1.13; text-wrap:balance; }
+.guide-list p { margin:14px 0 22px; color:var(--m); line-height:1.45; }
+.read-guide { margin-top:auto; color:#254fc2; font-size:16px; }
+.guide-list a:is(:hover,:focus-visible) .read-guide { text-decoration:underline; text-underline-offset:4px; }
 @media (max-width: 900px) {
   .guide-list { grid-template-columns: 1fr; margin-top: 28px; gap: 36px; }
 }
@@ -774,35 +768,26 @@ header .discuss:is(:hover,:focus-visible) {
   <p class="review-note">Демоверсия · Отзывы и подписи вымышлены</p>
 </section>
 <section class="wrap" id="guides">
-  <h2>До заказа макета</h2>
+  <h2>Маркетологу на заметку</h2>
   <div class="guide-list">
-    <article id="rollup-brief">
-      <h3>Что прислать для дизайна ролл-апа?</h3>
-      <p>Начните с места установки и одной главной фразы. У входа посетителю важно найти зал, у стенда — понять, что вы предлагаете.</p>
-      <ul>
-        <li>Запросите у поставщика шаблон кассеты с границей видимой части полотна.</li>
-        <li>Приложите логотип в векторе, фотографии и утверждённый текст.</li>
-        <li>Укажите, куда ведёт QR-код, и проверьте ссылку с телефона.</li>
-      </ul>
-    </article>
-    <article id="presswall-brief">
-      <h3>Как проверить пресс-волл до печати?</h3>
-      <p>Попросите два варианта кадра с силуэтами людей в масштабе — портрет спикера и групповое фото.</p>
-      <ul>
-        <li>Уточните ширину фотозоны и сколько человек будет в кадре.</li>
-        <li>Передайте логотипы партнёров и требования к их размеру и расположению.</li>
-        <li>Проверьте, какие знаки видны над плечами и какие обрезаются по краям портрета.</li>
-      </ul>
-    </article>
-    <article id="stand-brief">
-      <h3>Что запросить у застройщика стенда?</h3>
-      <p>Попросите план стенда и развёртки каждой стены. По ним дизайнер увидит границы панелей и места стыков.</p>
-      <ul>
-        <li>Отметьте на плане проход, стойку, экран и оборудование.</li>
-        <li>Уточните размеры фриза и видимых частей панелей, согласуйте их нумерацию.</li>
-        <li>Запросите требования к масштабу, вылетам, цвету и формату файлов.</li>
-      </ul>
-    </article>
+    <a id="rollup-brief" href="rollup-brief.html">
+      <span class="guide-art" style="--pos:0%"></span>
+      <h3>Как составить бриф на дизайн ролл-апа</h3>
+      <p>Что передать дизайнеру, где разместить главное сообщение и как проверить QR-код.</p>
+      <span class="read-guide">Читать статью →</span>
+    </a>
+    <a id="presswall-brief" href="presswall-brief.html">
+      <span class="guide-art" style="--pos:50%"></span>
+      <h3>Как проверить пресс-волл до печати</h3>
+      <p>Как подобрать размер фотозоны и проверить, какие логотипы попадут в кадр.</p>
+      <span class="read-guide">Читать статью →</span>
+    </a>
+    <a id="stand-brief" href="stand-brief.html">
+      <span class="guide-art" style="--pos:100%"></span>
+      <h3>Что запросить у застройщика стенда</h3>
+      <p>Какие чертежи и требования помогут избежать ошибок на стыках панелей и при монтаже.</p>
+      <span class="read-guide">Читать статью →</span>
+    </a>
   </div>
 </section>
 <section class="wrap queries" id="faq"><div><h2>Часто задаваемые вопросы</h2><p>Остались вопросы по вашему проекту?</p><a href="#contact">Задать вопрос ↗</a></div><div><details><summary>Сколько стоит дизайн?</summary><p>Ролл-ап — от 5 000 ₽, пресс-волл — от 12 000 ₽, мобильный стенд — от 18 000 ₽, графика для стационарного стенда — от 30 000 ₽. Это ориентиры для демоверсии. Итоговая цена зависит от числа макетов и готовности материалов.</p></details>
